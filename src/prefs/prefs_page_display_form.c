@@ -810,7 +810,7 @@ static GtkWidget *prefs_page_display_form_create_tree_view (PrefsPageDisplayForm
 	GtkTreeSelection *selection;
     const gchar *columns_titles[6] = {N_("Col 1"), N_("Col 2"), N_("Col 3"), N_("Col 4"), N_("Col 5"), N_("Col 6")};
     gint column;
-    GtkTargetEntry target_entry[] = {{(gchar*) "text", GTK_TARGET_SAME_WIDGET, 0}};
+    //~ GtkTargetEntry target_entry[] = {{(gchar*) "text", GTK_TARGET_SAME_WIDGET, 0}};
 
 	devel_debug (NULL);
 
@@ -847,22 +847,22 @@ static GtkWidget *prefs_page_display_form_create_tree_view (PrefsPageDisplayForm
     /* enable the drag'n drop, we need to use low-level api because
      * gtk_tree_view api can only move the entire row, not only a cell
      * (at least, didn't find how...) */
-    gtk_drag_source_set (tree_view,
-						 GDK_BUTTON1_MASK,
-			 			 target_entry, 1,
-			 			 GDK_ACTION_MOVE);
-    g_signal_connect (G_OBJECT (tree_view),
-					  "drag-begin",
-					  G_CALLBACK (prefs_page_display_form_drag_begin),
-					  NULL);
-    gtk_drag_dest_set (tree_view,
-					   GTK_DEST_DEFAULT_ALL,
-					   target_entry, 1,
-					   GDK_ACTION_MOVE);
-	g_signal_connect (G_OBJECT (tree_view),
-					  "drag-end",
-					  G_CALLBACK (prefs_page_display_form_drag_end),
-					  page);
+    //~ gtk_drag_source_set (tree_view,
+						 //~ GDK_BUTTON1_MASK,
+			 			 //~ target_entry, 1,
+			 			 //~ GDK_ACTION_MOVE);
+    //~ g_signal_connect (G_OBJECT (tree_view),
+					  //~ "drag-begin",
+					  //~ G_CALLBACK (prefs_page_display_form_drag_begin),
+					  //~ NULL);
+    //~ gtk_drag_dest_set (tree_view,
+					   //~ GTK_DEST_DEFAULT_ALL,
+					   //~ target_entry, 1,
+					   //~ GDK_ACTION_MOVE);
+	//~ g_signal_connect (G_OBJECT (tree_view),
+					  //~ "drag-end",
+					  //~ G_CALLBACK (prefs_page_display_form_drag_end),
+					  //~ page);
 
 	selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (tree_view));
     gtk_tree_selection_set_mode (GTK_TREE_SELECTION (selection), GTK_SELECTION_NONE);
