@@ -327,9 +327,9 @@ GtkWidget *utils_buttons_button_new_from_icon_name (const gchar *icon_name,
  * \param image_name	filename
  * \param label_name	label for button
  *
- * \return a GtkToolItem or NULL
+ * \return a GtkWidget or NULL
  **/
-GtkToolItem *utils_buttons_button_new_from_image_and_label (const gchar *image_name,
+GtkWidget *utils_buttons_button_new_from_image_and_label (const gchar *image_name,
 															const gchar *label_name)
 {
 	GtkWidget *button = NULL;
@@ -354,12 +354,12 @@ GtkToolItem *utils_buttons_button_new_from_image_and_label (const gchar *image_n
  * \param image_name	filename
  * \param label_name	label for button
  *
- * \return a GtkToolItem or NULL
+ * \return a GtkWidget or NULL
  **/
-GtkToolItem *utils_buttons_tool_button_new_from_image_label (const gchar *image_name,
+GtkWidget *utils_buttons_tool_button_new_from_image_label (const gchar *image_name,
 															 const gchar *label_name)
 {
-	GtkToolItem *button = NULL;
+	GtkWidget *button = NULL;
 	gchar *filename;
 
 	filename = g_build_filename (gsb_dirs_get_pixmaps_dir (), image_name, NULL);
@@ -381,12 +381,12 @@ GtkToolItem *utils_buttons_tool_button_new_from_image_label (const gchar *image_
  * \param image_name	resource of button
  * \param label_name	label for button
  *
- * \return a GtkToolItem or NULL
+ * \return a GtkWidget or NULL
  **/
-GtkToolItem *utils_buttons_tool_button_new_from_image_resource (const gchar *image_name,
+GtkWidget *utils_buttons_tool_button_new_from_image_resource (const gchar *image_name,
 																const gchar *label_name)
 {
-	GtkToolItem *button = NULL;
+	GtkWidget *button = NULL;
 	GtkWidget *image;
 	gchar *resource;
 
@@ -405,12 +405,12 @@ GtkToolItem *utils_buttons_tool_button_new_from_image_resource (const gchar *ima
  * \param image_name	filename
  * \param label_name	label for button
  *
- * \return a GtkToolItem or NULL
+ * \return a GtkWidget or NULL
  **/
-GtkToolItem *utils_buttons_tool_menu_new_from_image_label (const gchar *image_name,
+GtkWidget *utils_buttons_tool_menu_new_from_image_label (const gchar *image_name,
 														   const gchar *label_name)
 {
-	GtkToolItem *button = NULL;
+	GtkWidget *button = NULL;
 	GtkWidget *image;
 	gchar *filename;
 

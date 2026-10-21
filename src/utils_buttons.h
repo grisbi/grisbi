@@ -26,11 +26,11 @@ void			utils_togglebutton_set_label_position_unselect  (GtkWidget *togglebutton,
 																 GCallback callback,
 																 GtkWidget *tree_view);
 
-GtkToolItem *	utils_buttons_tool_button_new_from_image_label  (const gchar *image_name,
+GtkWidget *		utils_buttons_tool_button_new_from_image_label  (const gchar *image_name,
                                                                  const gchar *label_name);
-GtkToolItem *	utils_buttons_tool_button_new_from_image_resource	(const gchar *image_name,
+GtkWidget *		utils_buttons_tool_button_new_from_image_resource	(const gchar *image_name,
 																	const gchar *label_name);
-GtkToolItem *   utils_buttons_tool_menu_new_from_image_label	(const gchar *image_name,
+GtkWidget *   	utils_buttons_tool_menu_new_from_image_label	(const gchar *image_name,
 																 const gchar *label_name);
 /*END_DECLARATION*/
 
