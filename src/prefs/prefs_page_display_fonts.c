@@ -223,7 +223,7 @@ static void prefs_page_display_fonts_change_logo_accueil (GtkWidget *file_select
     selected_filename = gtk_file_chooser_get_filename (GTK_FILE_CHOOSER (file_selector));
 
 	/* on supprime d'abord l'ancien logo */
-	gtk_widget_destroy (priv->preview_display_logo);
+	gtk_window_destroy (GTK_WINDOW (priv->preview_display_logo));
 
 	/* on change le logo dans le bouton */
 	chemin_logo = g_strstrip (g_strdup (selected_filename));
@@ -272,7 +272,7 @@ static void prefs_page_display_fonts_change_logo_accueil (GtkWidget *file_select
 	priv->preview_display_logo = preview;
 
 	/* Update homepage logo */
-	gtk_widget_destroy (logo_accueil);
+	gtk_window_destroy (GTK_WINDOW (logo_accueil));
 
 	logo_accueil = gtk_image_new_from_pixbuf (gdk_pixbuf_scale_simple (pixbuf,
 																	   LOGO_WIDTH,
