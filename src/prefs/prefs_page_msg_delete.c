@@ -76,12 +76,19 @@ G_DEFINE_TYPE_WITH_PRIVATE (PrefsPageMsgDelete, prefs_page_msg_delete, GTK_TYPE_
 static gboolean prefs_page_msg_delete_list_button_press (GtkWidget *tree_view,
 														 GdkEvent *ev)
 {
-	if (ev->button == LEFT_BUTTON)
+	guint button_num;
+
+	button_num = gdk_button_event_get_button (ev);
+	if (button_num == LEFT_BUTTON)
     {
 		GtkTreePath *path = NULL;
+		gdouble x;
+		gdouble y;
+
+		gdk_event_get_position (ev, &x, &y);
 
 		g_signal_handlers_block_by_func (tree_view, prefs_page_msg_delete_list_button_press, NULL);
-		if (gtk_tree_view_get_path_at_pos (GTK_TREE_VIEW (tree_view), ev->x, ev->y, &path, NULL, NULL, NULL))
+		if (gtk_tree_view_get_path_at_pos (GTK_TREE_VIEW (tree_view), x, y, &path, NULL, NULL, NULL))
         {
 			GtkTreeModel *model;
 			GtkTreeIter iter;
