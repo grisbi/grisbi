@@ -240,7 +240,7 @@ static void prefs_page_display_adr_setup_display_adr_page (PrefsPageDisplayAdr *
 														   &w_etat->adr_common,
 														   NULL,
 														   0);
-	gtk_container_add (GTK_CONTAINER (priv->sw_adr_common), priv->textview_adr_common);
+	gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (priv->sw_adr_common), priv->textview_adr_common);
 	gtk_widget_set_hexpand (priv->textview_adr_common, TRUE);
 	gtk_widget_set_vexpand (priv->textview_adr_common, TRUE);
 	buffer = gtk_text_view_get_buffer (GTK_TEXT_VIEW (priv->textview_adr_common));
@@ -252,7 +252,7 @@ static void prefs_page_display_adr_setup_display_adr_page (PrefsPageDisplayAdr *
 															  &w_etat->adr_secondary,
 															  NULL,
 															  0);
-	gtk_container_add (GTK_CONTAINER (priv->sw_adr_secondary), priv->textview_adr_secondary);
+	gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (priv->sw_adr_secondary), priv->textview_adr_secondary);
 	gtk_widget_set_hexpand (priv->textview_adr_secondary, TRUE);
 	gtk_widget_set_vexpand (priv->textview_adr_secondary, TRUE);
 
