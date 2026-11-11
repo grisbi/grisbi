@@ -144,8 +144,8 @@ static gboolean widget_reconcile_cancel (GtkWidget *button,
 
 	/* save the final balance/new date for the next time the user will try to reconcile */
 	w_run->reconcile_account_number = gsb_gui_navigation_get_current_account ();
-	w_run->reconcile_final_balance = g_strdup (gtk_entry_get_text (GTK_ENTRY (priv->entry_final_balance)));
-	w_run->reconcile_new_date = gsb_parse_date_string (gtk_entry_get_text (GTK_ENTRY (priv->entry_final_date)));
+	w_run->reconcile_final_balance = g_strdup (gtk_editable_get_text (GTK_EDITABLE (priv->entry_final_balance)));
+	w_run->reconcile_new_date = gsb_parse_date_string (gtk_editable_get_text (GTK_EDITABLE (priv->entry_final_date)));
 
 	/* set the normal color to the date entry */
 	gsb_calendar_entry_set_color (priv->entry_final_date, TRUE);

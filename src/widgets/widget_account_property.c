@@ -380,7 +380,7 @@ static void widget_account_property_bank_list_changed (GtkWidget *combo,
 	{
 		const gchar *iban;
 
-		iban = gtk_entry_get_text (GTK_ENTRY (priv->entry_account_iban));
+		iban = gtk_editable_get_text (GTK_EDITABLE (priv->entry_account_iban));
 		if (widget_account_property_iban_control_bank (iban, account_number))
 		{
 			gtk_widget_set_sensitive (GTK_WIDGET (priv->button_edit_bank), FALSE);

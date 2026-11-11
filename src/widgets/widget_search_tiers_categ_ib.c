@@ -384,7 +384,7 @@ static gboolean widget_search_tiers_categ_ib_entry_key_press_event  (GtkWidget *
 				gchar *tmp_str1;
 				gchar *tmp_str2;
 
-				gtk_entry_set_text (GTK_ENTRY (entry), "");
+				gtk_editable_set_text (GTK_EDITABLE (entry), "");
 				gtk_editable_set_position (GTK_EDITABLE (entry), 0);
 				gtk_widget_grab_focus (entry);
 

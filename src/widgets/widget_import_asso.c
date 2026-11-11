@@ -664,7 +664,7 @@ static gboolean widget_import_asso_search_entry_key_press_event (GtkWidget *widg
 	{
 		case GDK_KEY_KP_Enter :
 		case GDK_KEY_Return :
-			tmp_str = gtk_entry_get_text (GTK_ENTRY (widget));
+			tmp_str = gtk_editable_get_text (GTK_EDITABLE (widget));
 			if (strlen (tmp_str) == 0)
 				return FALSE;
 			else

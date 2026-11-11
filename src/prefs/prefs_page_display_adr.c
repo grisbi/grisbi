@@ -142,10 +142,10 @@ static gboolean prefs_page_display_adr_window_title_toggled (GtkToggleButton *bu
             gtk_widget_set_sensitive (entry, TRUE);
 			w_etat = (GrisbiWinEtat *) grisbi_win_get_w_etat ();
             if (w_etat->accounting_entity && strlen (w_etat->accounting_entity))
-                gtk_entry_set_text (GTK_ENTRY (entry), w_etat->accounting_entity);
+                gtk_editable_set_text (GTK_EDITABLE (entry), w_etat->accounting_entity);
             else
             {
-                gtk_entry_set_text (GTK_ENTRY (entry), "");
+                gtk_editable_set_text (GTK_EDITABLE (entry), "");
             }
 			break;
         case GSB_ACCOUNT_HOLDER:
@@ -232,7 +232,7 @@ static void prefs_page_display_adr_setup_display_adr_page (PrefsPageDisplayAdr *
 					   "display",
 					   GINT_TO_POINTER ( GSB_ACCOUNT_FILENAME));
 
-	gtk_entry_set_text (GTK_ENTRY(priv->entry_accounting_entity), w_etat->accounting_entity);
+	gtk_editable_set_text (GTK_EDITABLE (priv->entry_accounting_entity), w_etat->accounting_entity);
 
 	/* variables for addresses */
 	priv->textview_adr_common = gsb_autofunc_textview_new (NULL,
