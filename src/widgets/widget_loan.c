@@ -392,7 +392,7 @@ static gboolean widget_loan_combofix_lose_focus (GtkWidget *entry,
     switch (element_number)
     {
 		case TRANSACTION_FORM_PARTY :
-			if (!strlen (gtk_entry_get_text (GTK_ENTRY (entry))))
+			if (!strlen (gtk_editable_get_text (GTK_EDITABLE (entry))))
 			{
 				string = gsb_form_widget_get_name (TRANSACTION_FORM_PARTY);
 				utils_set_image_with_state (GTK_WIDGET (combo), FALSE);
@@ -404,7 +404,7 @@ static gboolean widget_loan_combofix_lose_focus (GtkWidget *entry,
 			break;
 
 		case TRANSACTION_FORM_CATEGORY :
-			if (!strlen (gtk_entry_get_text (GTK_ENTRY (entry))))
+			if (!strlen (gtk_editable_get_text (GTK_EDITABLE (entry))))
 			{
 				string = gsb_form_widget_get_name (TRANSACTION_FORM_CATEGORY);
 				if (gsb_form_widget_check_empty (GTK_WIDGET (combo)))
@@ -419,7 +419,7 @@ static gboolean widget_loan_combofix_lose_focus (GtkWidget *entry,
 			break;
 
 		case TRANSACTION_FORM_BUDGET :
-			if (!strlen (gtk_entry_get_text (GTK_ENTRY (entry))))
+			if (!strlen (gtk_editable_get_text (GTK_EDITABLE (entry))))
 			{
 				string = gsb_form_widget_get_name (TRANSACTION_FORM_BUDGET);
 				if (gsb_form_widget_check_empty (GTK_WIDGET (combo)))
@@ -559,7 +559,7 @@ static void widget_loan_entry_focus_in (GtkWidget *widget,
 		}
 		if (gtk_entry_get_text_length (GTK_ENTRY (widget)))
 		{
-			old_entry = g_strdup (gtk_entry_get_text (GTK_ENTRY (widget)));
+			old_entry = g_strdup (gtk_editable_get_text (GTK_EDITABLE (widget)));
 		}
 	}
 	else if (GTK_IS_SPIN_BUTTON (widget))
@@ -594,7 +594,7 @@ static void widget_loan_entry_focus_out (GtkWidget *widget,
 
 	if (g_strcmp0 (name, "entry_loan_capital") == 0)
 	{
-		tmp_str = gtk_entry_get_text (GTK_ENTRY (widget));
+		tmp_str = gtk_editable_get_text (GTK_EDITABLE (widget));
 		valide = gsb_form_widget_get_valide_amout_entry (tmp_str);
 		if (valide)
 		{
@@ -654,7 +654,7 @@ static void widget_loan_entry_focus_out (GtkWidget *widget,
 	}
 	else if (g_strcmp0 (name, "entry_fees_per_month") == 0)
 	{
-		tmp_str = gtk_entry_get_text (GTK_ENTRY (widget));
+		tmp_str = gtk_editable_get_text (GTK_EDITABLE (widget));
 		valide = gsb_form_widget_get_valide_amout_entry (tmp_str);
 		if (valide)
 		{
@@ -681,7 +681,7 @@ static void widget_loan_entry_focus_out (GtkWidget *widget,
 	}
 	else if (g_strcmp0 (name, "entry_fixed_due_amount") == 0)
 	{
-		tmp_str = gtk_entry_get_text (GTK_ENTRY (widget));
+		tmp_str = gtk_editable_get_text (GTK_EDITABLE (widget));
 		valide = gsb_form_widget_get_valide_amout_entry (tmp_str);
 		if (valide)
 		{
@@ -703,7 +703,7 @@ static void widget_loan_entry_focus_out (GtkWidget *widget,
 	{
 		GDate *date;
 
-		date = gsb_date_get_last_entry_date (gtk_entry_get_text (GTK_ENTRY (widget)));
+		date = gsb_date_get_last_entry_date (gtk_editable_get_text (GTK_EDITABLE (widget)));
 		s_loan->first_date = date;
 		gsb_calendar_entry_set_date (widget, s_loan->first_date);
 	}
@@ -713,7 +713,7 @@ static void widget_loan_entry_focus_out (GtkWidget *widget,
 	}
 	else if (g_strcmp0 (name, "entry_amount_first_capital") == 0)
 	{
-		tmp_str = gtk_entry_get_text (GTK_ENTRY (widget));
+		tmp_str = gtk_editable_get_text (GTK_EDITABLE (widget));
 		valide = gsb_form_widget_get_valide_amout_entry (tmp_str);
 		if (valide)
 		{
@@ -739,7 +739,7 @@ static void widget_loan_entry_focus_out (GtkWidget *widget,
 	}
 	else if (g_strcmp0 (name, "entry_amount_first_fees") == 0)
 	{
-		tmp_str = gtk_entry_get_text (GTK_ENTRY (widget));
+		tmp_str = gtk_editable_get_text (GTK_EDITABLE (widget));
 		valide = gsb_form_widget_get_valide_amout_entry (tmp_str);
 		if (valide)
 		{
@@ -759,7 +759,7 @@ static void widget_loan_entry_focus_out (GtkWidget *widget,
 	}
 	else if (g_strcmp0 (name, "entry_amount_first_interests") == 0)
 	{
-		tmp_str = gtk_entry_get_text (GTK_ENTRY (widget));
+		tmp_str = gtk_editable_get_text (GTK_EDITABLE (widget));
 		valide = gsb_form_widget_get_valide_amout_entry (tmp_str);
 		if (valide)
 		{
