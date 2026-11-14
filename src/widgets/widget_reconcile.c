@@ -208,9 +208,9 @@ static gboolean widget_reconcile_validate (GtkWidget *button,
 	w_run = (GrisbiWinRun *) grisbi_win_get_w_run ();
 	account_number = gsb_gui_navigation_get_current_account ();
 
-	tmp_real1 = utils_real_get_from_string (gtk_entry_get_text (GTK_ENTRY (priv->entry_initial_balance)));
+	tmp_real1 = utils_real_get_from_string (gtk_editable_get_text (GTK_EDITABLE (priv->entry_initial_balance)));
 	tmp_real2 = gsb_real_add (tmp_real1, gsb_data_account_calculate_waiting_marked_balance (account_number));
-	tmp_real3 = utils_real_get_from_string (gtk_entry_get_text (GTK_ENTRY (priv->entry_final_balance)));
+	tmp_real3 = utils_real_get_from_string (gtk_editable_get_text (GTK_EDITABLE (priv->entry_final_balance)));
 
 	if (gsb_real_sub (tmp_real2, tmp_real3).mantissa != 0)
 	{
@@ -254,7 +254,7 @@ static gboolean widget_reconcile_validate (GtkWidget *button,
 	if (!date)
 	{
 		tmp_str = g_strdup_printf (_("Invalid date: '%s'"),
-								   gtk_entry_get_text (GTK_ENTRY (priv->entry_final_date)));
+								   gtk_editable_get_text (GTK_EDITABLE (priv->entry_final_date)));
 		dialogue_warning_hint (tmp_str, ("Reconciliation can't be completed."));
 		g_free (tmp_str);
 
@@ -304,7 +304,7 @@ static gboolean widget_reconcile_validate (GtkWidget *button,
 		}
 	}
 
-	if (!strlen (gtk_entry_get_text (GTK_ENTRY (priv->entry_reconcile_number))))
+	if (!strlen (gtk_editable_get_text (GTK_EDITABLE (priv->entry_reconcile_number))))
 	{
 		dialogue_warning_hint (_("You need to set a name to the reconciliation ; at least, set a number,\n"
 								 "it will be automatically incremented later"),
@@ -328,7 +328,7 @@ static gboolean widget_reconcile_validate (GtkWidget *button,
 	g_free (tmp_str);
 
 	/* create the new reconcile structure */
-	reconcile_number = gsb_data_reconcile_new (gtk_entry_get_text (GTK_ENTRY (priv->entry_reconcile_number)));
+	reconcile_number = gsb_data_reconcile_new (gtk_editable_get_text (GTK_EDITABLE (priv->entry_reconcile_number)));
 	gsb_data_reconcile_set_account (reconcile_number, account_number);
 
 	/* set the variables of the reconcile */
@@ -418,12 +418,12 @@ static void widget_reconcile_update_amounts_labels (GtkWidget *entry,
 	account_number = gsb_gui_navigation_get_current_account ();
 
 	/* fill the labels corresponding to the balances */
-	initial_balance = gtk_entry_get_text (GTK_ENTRY (priv->entry_initial_balance));
+	initial_balance = gtk_editable_get_text (GTK_EDITABLE (priv->entry_initial_balance));
 	gtk_label_set_text (GTK_LABEL (priv->label_initial_balance), initial_balance);
 
 	if (entry)
 	{
-		valide = gsb_form_widget_get_valide_amout_entry (gtk_entry_get_text (GTK_ENTRY (entry)));
+		valide = gsb_form_widget_get_valide_amout_entry (gtk_editable_get_text (GTK_EDITABLE (entry)));
 		if (valide)
 		{
 			/* the entry is valid, make it normal */
