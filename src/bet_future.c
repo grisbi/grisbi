@@ -525,7 +525,7 @@ static gboolean bet_form_clean (gint account_number)
             switch (element->element_number)
             {
 				case TRANSACTION_FORM_DATE:
-					if (!strlen (gtk_entry_get_text (GTK_ENTRY (element->element_widget))))
+					if (!strlen (gtk_editable_get_text (GTK_EDITABLE (element->element_widget))))
 					{
 						gsb_form_widget_set_empty (element->element_widget, TRUE);
 						gtk_entry_set_text (GTK_ENTRY (element->element_widget), _("Date"));
@@ -630,18 +630,18 @@ static gboolean bet_form_entry_lose_focus (GtkWidget *entry,
     switch (element_number)
     {
 		case TRANSACTION_FORM_DATE :
-			if (!strlen (gtk_entry_get_text (GTK_ENTRY (entry))))
+			if (!strlen (gtk_editable_get_text (GTK_EDITABLE (entry))))
 				string = gsb_form_widget_get_name (TRANSACTION_FORM_DATE);
 			break;
 
 		case TRANSACTION_FORM_PARTY :
-			if (!strlen (gtk_entry_get_text (GTK_ENTRY (entry))))
+			if (!strlen (gtk_editable_get_text (GTK_EDITABLE (entry))))
 				string = gsb_form_widget_get_name (TRANSACTION_FORM_PARTY);
 			break;
 
 		case TRANSACTION_FORM_DEBIT :
 			/* we change the payment method to adapt it for the debit */
-			if (strlen (gtk_entry_get_text (GTK_ENTRY (entry))))
+			if (strlen (gtk_editable_get_text (GTK_EDITABLE (entry))))
 			{
 				/* empty the credit */
 				widget = bet_form_widget_get_widget (TRANSACTION_FORM_CREDIT);
@@ -706,7 +706,7 @@ static gboolean bet_form_entry_lose_focus (GtkWidget *entry,
 
 		case TRANSACTION_FORM_CREDIT :
 			/* we change the payment method to adapt it for the debit */
-			if (strlen (gtk_entry_get_text (GTK_ENTRY (entry))))
+			if (strlen (gtk_editable_get_text (GTK_EDITABLE (entry))))
 			{
 				/* empty the credit */
 				widget = bet_form_widget_get_widget (TRANSACTION_FORM_DEBIT);
@@ -769,17 +769,17 @@ static gboolean bet_form_entry_lose_focus (GtkWidget *entry,
 			break;
 
 		case TRANSACTION_FORM_CATEGORY :
-			if (!strlen (gtk_entry_get_text (GTK_ENTRY (entry))))
+			if (!strlen (gtk_editable_get_text (GTK_EDITABLE (entry))))
 				string = gsb_form_widget_get_name (TRANSACTION_FORM_CATEGORY);
 			break;
 
 		case TRANSACTION_FORM_BUDGET :
-			if (!strlen (gtk_entry_get_text (GTK_ENTRY (entry))))
+			if (!strlen (gtk_editable_get_text (GTK_EDITABLE (entry))))
 				string = gsb_form_widget_get_name (TRANSACTION_FORM_BUDGET);
 			break;
 
 		case TRANSACTION_FORM_NOTES :
-			if (!strlen (gtk_entry_get_text (GTK_ENTRY (entry))))
+			if (!strlen (gtk_editable_get_text (GTK_EDITABLE (entry))))
 				string = _(gsb_form_widget_get_name (element_number));
 			break;
 
@@ -1737,7 +1737,7 @@ static gboolean bet_future_take_data_from_form (FuturData *scheduled)
 
 			widget = bet_form_scheduler_get_element_widget (SCHEDULED_FORM_FREQUENCY_USER_ENTRY);
             if (gsb_form_widget_check_empty (widget) == FALSE)
-                scheduled->user_entry = utils_str_atoi (gtk_entry_get_text (GTK_ENTRY (widget)));
+                scheduled->user_entry = utils_str_atoi (gtk_editable_get_text (GTK_EDITABLE (widget)));
             if (scheduled->user_entry)
             {
                 widget = bet_form_scheduler_get_element_widget (SCHEDULED_FORM_FREQUENCY_USER_BUTTON);
@@ -1818,7 +1818,7 @@ static gboolean bet_future_take_data_from_form (FuturData *scheduled)
 
     widget = bet_form_widget_get_widget (TRANSACTION_FORM_NOTES);
     if (gsb_form_widget_check_empty(widget) == FALSE)
-        scheduled->notes = g_strdup (gtk_entry_get_text (GTK_ENTRY (widget)));
+        scheduled->notes = g_strdup (gtk_editable_get_text (GTK_EDITABLE (widget)));
     else
         scheduled->notes = NULL;
 
