@@ -365,19 +365,19 @@ void widget_bank_details_update_bank_data (gint bank_number,
 
     /* set bank_name */
     if (gtk_entry_get_text_length (GTK_ENTRY (priv->entry_bank_name)) > 0)
-        gsb_data_bank_set_name (bank_number, gtk_entry_get_text (GTK_ENTRY (priv->entry_bank_name)));
+        gsb_data_bank_set_name (bank_number, gtk_editable_get_text (GTK_EDITABLE (priv->entry_bank_name)));
     else
         gsb_data_bank_set_name (bank_number, _("New bank"));
 
     /* set bank_code */
     if (gtk_entry_get_text_length (GTK_ENTRY (priv->entry_bank_code)) > 0)
-        gsb_data_bank_set_code (bank_number, gtk_entry_get_text (GTK_ENTRY (priv->entry_bank_code)));
+        gsb_data_bank_set_code (bank_number, gtk_editable_get_text (GTK_EDITABLE (priv->entry_bank_code)));
     else
         gsb_data_bank_set_code (bank_number, "");
 
     /* set bank_BIC */
     if (gtk_entry_get_text_length (GTK_ENTRY (priv->entry_bank_BIC)) > 0)
-        gsb_data_bank_set_bic (bank_number, gtk_entry_get_text (GTK_ENTRY (priv->entry_bank_BIC)));
+        gsb_data_bank_set_bic (bank_number, gtk_editable_get_text (GTK_EDITABLE (priv->entry_bank_BIC)));
     else
         gsb_data_bank_set_bic (bank_number, "");
 
@@ -391,43 +391,43 @@ void widget_bank_details_update_bank_data (gint bank_number,
 
     /* set bank_tel */
     if (gtk_entry_get_text_length (GTK_ENTRY (priv->entry_bank_tel)) > 0)
-        gsb_data_bank_set_bank_tel (bank_number, gtk_entry_get_text (GTK_ENTRY (priv->entry_bank_tel)));
+        gsb_data_bank_set_bank_tel (bank_number, gtk_editable_get_text (GTK_EDITABLE (priv->entry_bank_tel)));
     else
         gsb_data_bank_set_bank_tel (bank_number, "");
 
     /* set bank_mail */
     if (gtk_entry_get_text_length (GTK_ENTRY (priv->entry_bank_mail)) > 0)
-        gsb_data_bank_set_bank_mail (bank_number, gtk_entry_get_text (GTK_ENTRY (priv->entry_bank_mail)));
+        gsb_data_bank_set_bank_mail (bank_number, gtk_editable_get_text (GTK_EDITABLE (priv->entry_bank_mail)));
     else
         gsb_data_bank_set_bank_mail (bank_number, "");
 
     /* set bank_web */
     if (gtk_entry_get_text_length (GTK_ENTRY (priv->entry_bank_web)) > 0)
-        gsb_data_bank_set_bank_web (bank_number, gtk_entry_get_text (GTK_ENTRY (priv->entry_bank_web)));
+        gsb_data_bank_set_bank_web (bank_number, gtk_editable_get_text (GTK_EDITABLE (priv->entry_bank_web)));
     else
         gsb_data_bank_set_bank_web (bank_number, "");
 
     /* set contact_name */
     if (gtk_entry_get_text_length (GTK_ENTRY (priv->entry_bank_contact_name)) > 0)
-        gsb_data_bank_set_correspondent_name (bank_number, gtk_entry_get_text (GTK_ENTRY (priv->entry_bank_contact_name)));
+        gsb_data_bank_set_correspondent_name (bank_number, gtk_editable_get_text (GTK_EDITABLE (priv->entry_bank_contact_name)));
     else
         gsb_data_bank_set_correspondent_name (bank_number, "");
 
     /* set contact_tel */
     if (gtk_entry_get_text_length (GTK_ENTRY (priv->entry_bank_contact_tel)) > 0)
-        gsb_data_bank_set_correspondent_tel (bank_number, gtk_entry_get_text (GTK_ENTRY (priv->entry_bank_contact_tel)));
+        gsb_data_bank_set_correspondent_tel (bank_number, gtk_editable_get_text (GTK_EDITABLE (priv->entry_bank_contact_tel)));
     else
         gsb_data_bank_set_correspondent_tel (bank_number, "");
 
     /* set contact_mail */
     if (gtk_entry_get_text_length (GTK_ENTRY (priv->entry_bank_contact_mail)) > 0)
-        gsb_data_bank_set_correspondent_mail (bank_number, gtk_entry_get_text (GTK_ENTRY (priv->entry_bank_contact_mail)));
+        gsb_data_bank_set_correspondent_mail (bank_number, gtk_editable_get_text (GTK_EDITABLE (priv->entry_bank_contact_mail)));
     else
         gsb_data_bank_set_correspondent_mail (bank_number, "");
 
     /* set contact_fax */
     if (gtk_entry_get_text_length (GTK_ENTRY (priv->entry_bank_contact_fax)) > 0)
-        gsb_data_bank_set_correspondent_fax (bank_number, gtk_entry_get_text (GTK_ENTRY (priv->entry_bank_contact_fax)));
+        gsb_data_bank_set_correspondent_fax (bank_number, gtk_editable_get_text (GTK_EDITABLE (priv->entry_bank_contact_fax)));
     else
         gsb_data_bank_set_correspondent_fax (bank_number, "");
 
