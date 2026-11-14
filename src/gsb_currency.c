@@ -238,7 +238,7 @@ static void gsb_currency_select_double_amount_changed (GtkWidget *entry_1,
     }
 
     valide = gsb_form_widget_get_valide_amout_entry (
-                gtk_entry_get_text (GTK_ENTRY (entry_1)));
+                gtk_editable_get_text (GTK_EDITABLE (entry_1)));
     if (valide)
     {
         /* the entry is valid, make it normal */
@@ -252,7 +252,7 @@ static void gsb_currency_select_double_amount_changed (GtkWidget *entry_1,
     }
 
     valide = gsb_form_widget_get_valide_amout_entry (
-                gtk_entry_get_text (GTK_ENTRY (entry_2)));
+                gtk_editable_get_text (GTK_EDITABLE (entry_2)));
     if (valide)
     {
         /* the entry is valid, make it normal */
@@ -265,9 +265,9 @@ static void gsb_currency_select_double_amount_changed (GtkWidget *entry_1,
         return;
     }
 
-    if (strlen (gtk_entry_get_text (GTK_ENTRY (entry_3))) > 0)
+    if (strlen (gtk_editable_get_text (GTK_EDITABLE (entry_3))) > 0)
     {
-        if (!strlen (gtk_entry_get_text (GTK_ENTRY (entry_4))))
+        if (!strlen (gtk_editable_get_text (GTK_EDITABLE (entry_4))))
 		{
             gtk_entry_set_text (GTK_ENTRY (entry), "");
 			gtk_widget_set_sensitive (GTK_WIDGET (entry), TRUE);
@@ -275,8 +275,8 @@ static void gsb_currency_select_double_amount_changed (GtkWidget *entry_1,
 		else
         {
             gtk_widget_set_sensitive (GTK_WIDGET (entry), FALSE);
-            amount_1 = utils_real_get_from_string (gtk_entry_get_text (GTK_ENTRY (entry_1)));
-            amount_2 = utils_real_get_from_string (gtk_entry_get_text (GTK_ENTRY (entry_2)));
+            amount_1 = utils_real_get_from_string (gtk_editable_get_text (GTK_EDITABLE (entry_1)));
+            amount_2 = utils_real_get_from_string (gtk_editable_get_text (GTK_EDITABLE (entry_2)));
             taux = gsb_real_div (amount_2, amount_1);
             gtk_entry_set_text (GTK_ENTRY (entry), utils_real_get_string (taux));
         }
@@ -320,7 +320,7 @@ static void gsb_currency_select_change_currency (GtkWidget *combobox_1,
 									 G_CALLBACK (gsb_currency_select_double_amount_changed),
 									 entry_1);
 
-    string = g_strdup (gtk_entry_get_text (GTK_ENTRY (entry_1)));
+    string = g_strdup (gtk_editable_get_text (GTK_EDITABLE (entry_1)));
     if (string && strlen (string) > 0)
     {
         gtk_entry_set_text (GTK_ENTRY (entry_1), "");
@@ -329,7 +329,7 @@ static void gsb_currency_select_change_currency (GtkWidget *combobox_1,
     }
     else
     {
-        string = g_strdup (gtk_entry_get_text (GTK_ENTRY (entry_2)));
+        string = g_strdup (gtk_editable_get_text (GTK_EDITABLE (entry_2)));
         if (string && strlen (string) > 0)
         {
             gtk_entry_set_text (GTK_ENTRY (entry_2), "");
@@ -1020,13 +1020,13 @@ void gsb_currency_exchange_dialog (gint account_currency_number,
     widget = gsb_form_widget_get_widget (TRANSACTION_FORM_DEBIT);
     if (!gsb_form_widget_check_empty (widget))
         gtk_entry_set_text (GTK_ENTRY (amount_entry),
-                        gtk_entry_get_text (GTK_ENTRY (widget)));
+                        gtk_editable_get_text (GTK_EDITABLE (widget)));
     else
     {
         widget = gsb_form_widget_get_widget (TRANSACTION_FORM_CREDIT);
         if (!gsb_form_widget_check_empty (widget))
             gtk_entry_set_text (GTK_ENTRY (amount_entry),
-                        gtk_entry_get_text (GTK_ENTRY (widget)));
+                        gtk_editable_get_text (GTK_EDITABLE (widget)));
     }
 
     /* set the connections */
@@ -1120,14 +1120,14 @@ dialog_return:
         gint new_link_currency;
 
         current_exchange = utils_real_get_from_string (
-                        gtk_entry_get_text (GTK_ENTRY (entry)));
+                        gtk_editable_get_text (GTK_EDITABLE (entry)));
 
-        if (strlen (gtk_entry_get_text (GTK_ENTRY (fees_entry))) > 0
+        if (strlen (gtk_editable_get_text (GTK_EDITABLE (fees_entry))) > 0
          ||
-         strcmp (gtk_entry_get_text (GTK_ENTRY (fees_entry)), "0") != 0)
+         strcmp (gtk_editable_get_text (GTK_EDITABLE (fees_entry)), "0") != 0)
         {
             current_exchange_fees = utils_real_get_from_string (
-                        gtk_entry_get_text (GTK_ENTRY (fees_entry)));
+                        gtk_editable_get_text (GTK_EDITABLE (fees_entry)));
         }
         else
             current_exchange_fees = null_real ;
