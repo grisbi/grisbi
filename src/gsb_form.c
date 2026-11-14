@@ -585,7 +585,7 @@ static void gsb_form_take_datas_from_form (gint transaction_number,
 				{
 					gchar* tmp_str;
 
-					tmp_str = my_strdup (gtk_entry_get_text (GTK_ENTRY (element->element_widget)));
+					tmp_str = my_strdup (gtk_editable_get_text (GTK_EDITABLE (element->element_widget)));
 					gsb_data_mix_set_notes (transaction_number, tmp_str , is_transaction);
 					g_free (tmp_str);
 				}
@@ -607,12 +607,12 @@ static void gsb_form_take_datas_from_form (gint transaction_number,
 					if (gtk_widget_get_visible (widget_tmp) && !gsb_form_widget_check_empty (widget_tmp))
 					{
 						gsb_data_mix_set_method_of_payment_content (transaction_number,
-																	gtk_entry_get_text (GTK_ENTRY (widget_tmp)),
+																	gtk_editable_get_text (GTK_EDITABLE (widget_tmp)),
 																	is_transaction);
 
 					/* get the last number to increase next time */
 					if (is_transaction && gsb_data_payment_get_automatic_numbering (payment_number))
-						gsb_data_payment_set_last_number (payment_number, gtk_entry_get_text (GTK_ENTRY (widget_tmp)));
+						gsb_data_payment_set_last_number (payment_number, gtk_editable_get_text (GTK_EDITABLE (widget_tmp)));
 					}
 					else
 						gsb_data_mix_set_method_of_payment_content (transaction_number, NULL, is_transaction);
@@ -711,7 +711,7 @@ static gboolean gsb_form_validate_form_transaction (gint transaction_number,
     /* check the date ok */
     if (!gsb_date_check_entry (date_widget))
     {
-        tmp_str = g_strdup_printf (_("Invalid date %s"), gtk_entry_get_text (GTK_ENTRY (date_widget)));
+        tmp_str = g_strdup_printf (_("Invalid date %s"), gtk_editable_get_text (GTK_EDITABLE (date_widget)));
         dialogue_error (tmp_str);
         g_free(tmp_str);
         gtk_editable_select_region (GTK_EDITABLE (date_widget), 0, -1);
@@ -730,11 +730,11 @@ static gboolean gsb_form_validate_form_transaction (gint transaction_number,
     widget = gsb_form_widget_get_widget (TRANSACTION_FORM_VALUE_DATE);
     if (widget
 		&& !gsb_form_widget_check_empty (widget)
-		&& strlen (gtk_entry_get_text (GTK_ENTRY (widget))) > 0)
+		&& strlen (gtk_editable_get_text (GTK_EDITABLE (widget))) > 0)
     {
         if (!gsb_date_check_entry (widget))
         {
-            tmp_str = g_strdup_printf (_("Invalid value date %s"), gtk_entry_get_text (GTK_ENTRY (widget)));
+            tmp_str = g_strdup_printf (_("Invalid value date %s"), gtk_editable_get_text (GTK_EDITABLE (widget)));
             dialogue_error (tmp_str);
             g_free (tmp_str);
             gtk_editable_select_region (GTK_EDITABLE (widget), 0, -1);
@@ -1083,7 +1083,7 @@ static gboolean gsb_form_validate_form_transaction (gint transaction_number,
 		}
 		if (!gsb_date_check_entry (date_widget))
 		{
-			tmp_str = g_strdup_printf (_("Invalid date %s"), gtk_entry_get_text (GTK_ENTRY (date_widget)));
+			tmp_str = g_strdup_printf (_("Invalid date %s"), gtk_editable_get_text (GTK_EDITABLE (date_widget)));
 			dialogue_error (tmp_str);
 			g_free(tmp_str);
 			gtk_editable_select_region (GTK_EDITABLE (date_widget), 0, -1);
@@ -2262,7 +2262,7 @@ gboolean gsb_form_entry_lose_focus (GtkWidget *entry,
     {
 		case TRANSACTION_FORM_DATE:
 		case TRANSACTION_FORM_VALUE_DATE:
-			if (!strlen (gtk_entry_get_text (GTK_ENTRY (entry))))
+			if (!strlen (gtk_editable_get_text (GTK_EDITABLE (entry))))
 			{
 				gchar *vstring;
 				if (save_form_date)
@@ -2280,7 +2280,7 @@ gboolean gsb_form_entry_lose_focus (GtkWidget *entry,
 
 		case TRANSACTION_FORM_PARTY :
 			/* we complete the transaction */
-			if (!gsb_form_transaction_complete_form_by_payee (gtk_entry_get_text (GTK_ENTRY (entry))))
+			if (!gsb_form_transaction_complete_form_by_payee (gtk_editable_get_text (GTK_EDITABLE (entry))))
 				string = gsb_form_widget_get_name (TRANSACTION_FORM_PARTY);
 			break;
 
@@ -2289,7 +2289,7 @@ gboolean gsb_form_entry_lose_focus (GtkWidget *entry,
 				return TRUE;
 
 			/* we change the payment method to adapt it for the debit */
-			if (strlen (gtk_entry_get_text (GTK_ENTRY (entry))))
+			if (strlen (gtk_editable_get_text (GTK_EDITABLE (entry))))
 			{
 				/* empty the credit */
 				widget = gsb_form_widget_get_widget (TRANSACTION_FORM_CREDIT);
@@ -2391,7 +2391,7 @@ gboolean gsb_form_entry_lose_focus (GtkWidget *entry,
 			if (gsb_form_widget_amount_entry_validate (element_number) == FALSE)
 				return TRUE;
 			/* we change the payment method to adapt it for the debit */
-			if (strlen (gtk_entry_get_text (GTK_ENTRY (entry))))
+			if (strlen (gtk_editable_get_text (GTK_EDITABLE (entry))))
 			{
 				/* empty the debit */
 				widget = gsb_form_widget_get_widget (TRANSACTION_FORM_DEBIT);
@@ -2479,7 +2479,7 @@ gboolean gsb_form_entry_lose_focus (GtkWidget *entry,
 			break;
 
 		case TRANSACTION_FORM_CATEGORY :
-			if (strlen (gtk_entry_get_text (GTK_ENTRY (entry))))
+			if (strlen (gtk_editable_get_text (GTK_EDITABLE (entry))))
 			{
 				/* if it's a transfer, set the content of the contra combo */
 				if (gsb_data_form_check_for_value (TRANSACTION_FORM_CONTRA))
@@ -2487,7 +2487,7 @@ gboolean gsb_form_entry_lose_focus (GtkWidget *entry,
 					/* if it's a transfer, set the contra_method of payment menu */
 					gint contra_account_number;
 
-					contra_account_number = gsb_form_check_for_transfer (gtk_entry_get_text (GTK_ENTRY (entry)));
+					contra_account_number = gsb_form_check_for_transfer (gtk_editable_get_text (GTK_EDITABLE (entry)));
 					if (contra_account_number >= 0 && contra_account_number != account_number)
 					{
 						if (gsb_form_widget_check_empty (gsb_form_widget_get_widget (TRANSACTION_FORM_CREDIT)))
@@ -2510,7 +2510,7 @@ gboolean gsb_form_entry_lose_focus (GtkWidget *entry,
 					else
 						gtk_widget_hide (gsb_form_widget_get_widget (TRANSACTION_FORM_CONTRA));
 				}
-				if (strcmp (gtk_entry_get_text (GTK_ENTRY (entry)), _("Split of transaction"))
+				if (strcmp (gtk_editable_get_text (GTK_EDITABLE (entry)), _("Split of transaction"))
 				 && gtk_widget_get_visible (form_button_recover_split))
 				{
 					gtk_widget_hide (form_button_recover_split);
@@ -2525,7 +2525,7 @@ gboolean gsb_form_entry_lose_focus (GtkWidget *entry,
 		case TRANSACTION_FORM_VOUCHER :
 		case TRANSACTION_FORM_NOTES :
 		case TRANSACTION_FORM_BANK :
-			if (!strlen (gtk_entry_get_text (GTK_ENTRY (entry))))
+			if (!strlen (gtk_editable_get_text (GTK_EDITABLE (entry))))
 				string = _(gsb_form_widget_get_name (element_number));
 			break;
 
@@ -2693,7 +2693,7 @@ gboolean gsb_form_button_press_event (GtkWidget *entry,
 
 				gsb_form_entry_get_focus (widget);
 
-				if (!strlen (gtk_entry_get_text (GTK_ENTRY (widget))))
+				if (!strlen (gtk_editable_get_text (GTK_EDITABLE (widget))))
 				{
 					tmp_str = gsb_data_payment_incremente_last_number (payment_number, 1);
 					gtk_entry_set_text (GTK_ENTRY (widget), tmp_str);
@@ -2826,7 +2826,7 @@ gboolean gsb_form_key_press_event (GtkWidget *widget,
 			{
 				widget_prov = gsb_form_widget_get_widget (TRANSACTION_FORM_VALUE_DATE);
 
-				if (strlen (gtk_entry_get_text (GTK_ENTRY (widget_prov))) == 0)
+				if (strlen (gtk_editable_get_text (GTK_EDITABLE (widget_prov))) == 0)
 				{
 					gsb_form_widget_set_empty (widget_prov, TRUE);
 					gtk_entry_set_text (GTK_ENTRY (widget_prov), _("Value date"));
@@ -2853,7 +2853,7 @@ gboolean gsb_form_key_press_event (GtkWidget *widget,
 			{
 				widget_prov = gsb_form_widget_get_widget (TRANSACTION_FORM_VALUE_DATE);
 
-				if (strlen (gtk_entry_get_text (GTK_ENTRY (widget_prov))) == 0)
+				if (strlen (gtk_editable_get_text (GTK_EDITABLE (widget_prov))) == 0)
 				{
 					gsb_form_widget_set_empty (widget_prov, TRUE);
 					gtk_entry_set_text (GTK_ENTRY (widget_prov), _("Value date"));
@@ -3367,7 +3367,7 @@ gboolean gsb_form_finish_edition (void)
         }
 
         /* it was a new transaction, we save the last date entry */
-        gsb_date_set_last_date (gtk_entry_get_text (GTK_ENTRY (gsb_form_widget_get_widget (TRANSACTION_FORM_DATE))));
+        gsb_date_set_last_date (gtk_editable_get_text (GTK_EDITABLE (gsb_form_widget_get_widget (TRANSACTION_FORM_DATE))));
 
         /* we need to use edit_transaction to make a new child split if necessary */
         if (is_transaction)
