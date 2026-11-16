@@ -183,8 +183,8 @@ static void widget_account_property_bank_data_show (gboolean show,
 	}
 	else
 	{
-		gtk_widget_hide (GTK_WIDGET (priv->hbox_bank_codes));
-		gtk_widget_hide (GTK_WIDGET (priv->hbox_account_number_key));
+		gtk_widget_set_visible (GTK_WIDGET (priv->hbox_bank_codes), FALSE);
+		gtk_widget_set_visible (GTK_WIDGET (priv->hbox_account_number_key), FALSE);
 	}
 }
 
@@ -385,7 +385,7 @@ static void widget_account_property_bank_list_changed (GtkWidget *combo,
 		{
 			gtk_widget_set_sensitive (GTK_WIDGET (priv->button_edit_bank), FALSE);
 			gtk_widget_set_sensitive (GTK_WIDGET (priv->combo_bank_list), FALSE);
-			gtk_widget_hide (priv->hbox_avertissement_iban);
+			gtk_widget_set_visible (priv->hbox_avertissement_iban, FALSE);
 		}
 	}
 	else
