@@ -635,7 +635,7 @@ static gboolean bet_finance_ui_capital_entry_changed (GtkWidget *entry,
     gdouble capital;
     gboolean valide;
 
-    text = gtk_entry_get_text (GTK_ENTRY (entry));
+    text = gtk_editable_get_text (GTK_EDITABLE (entry));
     capital = utils_str_strtod (text, NULL);
 
     if (strlen (text) == 0 || capital == 0)
@@ -2310,7 +2310,7 @@ gdouble bet_finance_get_number_from_string (GtkWidget *parent,
 		GrisbiWinEtat *w_etat;
 
 		w_etat = grisbi_win_get_w_etat ();
-        entry = gtk_entry_get_text (GTK_ENTRY (widget));
+        entry = gtk_editable_get_text (GTK_EDITABLE (widget));
 
         if (entry && strlen (entry) > 0)
         {
