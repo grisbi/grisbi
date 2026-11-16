@@ -363,10 +363,10 @@ static void prefs_page_currency_button_add_clicked (GtkWidget *button,
 		entry_popup_nickname = widget_currency_details_get_entry (priv->w_popup_details, "entry_nickname");
 		entry_popup_floating_point = widget_currency_details_get_entry (priv->w_popup_details, "entry_floating_point");
 
-		currency_name = gtk_entry_get_text (GTK_ENTRY (entry_popup_name));
-		currency_nickname = gtk_entry_get_text (GTK_ENTRY (entry_popup_nickname));
-		currency_iso_code = gtk_entry_get_text (GTK_ENTRY (entry_popup_iso_code));
-		floating_point = utils_str_atoi (gtk_entry_get_text (GTK_ENTRY (entry_popup_floating_point)));
+		currency_name = gtk_editable_get_text (GTK_EDITABLE (entry_popup_name));
+		currency_nickname = gtk_editable_get_text (GTK_EDITABLE (entry_popup_nickname));
+		currency_iso_code = gtk_editable_get_text (GTK_EDITABLE (entry_popup_iso_code));
+		floating_point = utils_str_atoi (gtk_editable_get_text (GTK_EDITABLE (entry_popup_floating_point)));
 
 		if (strlen (currency_name)
 			&& (strlen (currency_nickname) || strlen (currency_iso_code)))
