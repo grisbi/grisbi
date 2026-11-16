@@ -861,7 +861,7 @@ gboolean gsb_form_widget_entry_get_focus (GtkWidget *entry,
 			/* save the credit if necessary */
 			widget = gsb_form_widget_get_widget (TRANSACTION_FORM_CREDIT);
 			if (!gsb_form_widget_check_empty (widget))
-				old_credit = g_strdup (gtk_entry_get_text (GTK_ENTRY (widget)));
+				old_credit = g_strdup (gtk_editable_get_text (GTK_EDITABLE (widget)));
 
 			/* we change the payment method to adapt it for the debit */
 			widget = gsb_form_widget_get_widget (TRANSACTION_FORM_TYPE);
@@ -881,7 +881,7 @@ gboolean gsb_form_widget_entry_get_focus (GtkWidget *entry,
 						if (old_credit_payment_content)
 							g_free (old_credit_payment_content);
 						if (gsb_form_widget_check_empty (tmp_widget) == FALSE)
-							old_credit_payment_content = g_strdup (gtk_entry_get_text (GTK_ENTRY (tmp_widget)));
+							old_credit_payment_content = g_strdup (gtk_editable_get_text (GTK_EDITABLE (tmp_widget)));
 						else
 							old_credit_payment_content = NULL;
 					}
@@ -911,7 +911,7 @@ gboolean gsb_form_widget_entry_get_focus (GtkWidget *entry,
 			/* save the debit if necessary */
 			widget = gsb_form_widget_get_widget (TRANSACTION_FORM_DEBIT);
 			if (!gsb_form_widget_check_empty (widget))
-				old_debit = g_strdup (gtk_entry_get_text (GTK_ENTRY (widget)));
+				old_debit = g_strdup (gtk_editable_get_text (GTK_EDITABLE (widget)));
 
 			/* we change the payment method to adapt it for the debit */
 			widget = gsb_form_widget_get_widget (TRANSACTION_FORM_TYPE);
@@ -931,7 +931,7 @@ gboolean gsb_form_widget_entry_get_focus (GtkWidget *entry,
 						if (old_debit_payment_content)
 							g_free (old_debit_payment_content);
 						if (gsb_form_widget_check_empty (tmp_widget) == FALSE)
-							old_debit_payment_content = g_strdup (gtk_entry_get_text (GTK_ENTRY (tmp_widget)));
+							old_debit_payment_content = g_strdup (gtk_editable_get_text (GTK_EDITABLE (tmp_widget)));
 						else
 							old_debit_payment_content = NULL;
 					}
@@ -1012,7 +1012,7 @@ gboolean gsb_form_widget_amount_entry_changed (GtkWidget *entry,
     element_number = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (entry), "element_number"));
 
     if (g_strcmp0 (gsb_form_widget_get_name (element_number),
-                   gtk_entry_get_text (GTK_ENTRY (entry))) == 0)
+                   gtk_editable_get_text (GTK_EDITABLE (entry))) == 0)
         return FALSE;
 
     if (gsb_form_widget_check_empty (entry))
@@ -1021,7 +1021,7 @@ gboolean gsb_form_widget_amount_entry_changed (GtkWidget *entry,
     context = gtk_widget_get_style_context (entry);
 
     /* if nothing in the entry, keep the normal style */
-    if (!strlen (gtk_entry_get_text (GTK_ENTRY (entry))))
+    if (!strlen (gtk_editable_get_text (GTK_EDITABLE (entry))))
     {
         gtk_widget_set_name (entry, "form_entry_empty");
         gtk_style_context_set_state (context, GTK_STATE_FLAG_NORMAL);
@@ -1029,7 +1029,7 @@ gboolean gsb_form_widget_amount_entry_changed (GtkWidget *entry,
 	    return FALSE;
     }
 
-    valide = gsb_form_widget_get_valide_amout_entry (gtk_entry_get_text (GTK_ENTRY (entry)));
+    valide = gsb_form_widget_get_valide_amout_entry (gtk_editable_get_text (GTK_EDITABLE (entry)));
     if (valide)
     {
         /* the entry is valid, make it normal */
@@ -1231,7 +1231,7 @@ gboolean gsb_form_widget_amount_entry_validate (gint element_number)
     if (gsb_form_widget_check_empty (entry))
         return TRUE;
 
-    text = gtk_entry_get_text (GTK_ENTRY (entry));
+    text = gtk_editable_get_text (GTK_EDITABLE (entry));
     if (g_strcmp0 (gsb_form_widget_get_name (element_number), text) == 0)
         return TRUE;
 
