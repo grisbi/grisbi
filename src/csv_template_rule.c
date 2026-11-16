@@ -778,7 +778,7 @@ static void csv_template_dialog_response  (GtkDialog *dialog,
 			csv_rule = g_malloc0 (sizeof (CSVImportRule));
 
 			/* name of rule */
-			csv_rule->csv_rule_name = g_strdup (gtk_entry_get_text (GTK_ENTRY (priv->entry_csv_rule_name)));
+			csv_rule->csv_rule_name = g_strdup (gtk_editable_get_text (GTK_EDITABLE (priv->entry_csv_rule_name)));
 
 			/* account number */
 			if (gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (priv->checkbutton_csv_account_id)))
@@ -816,7 +816,7 @@ static void csv_template_dialog_response  (GtkDialog *dialog,
 					widget = line_struct->combobox_used_data;
 					spec_conf_data->csv_spec_conf_used_data = gtk_combo_box_get_active (GTK_COMBO_BOX (widget));
 					widget = line_struct->entry_used_text;
-					spec_conf_data->csv_spec_conf_used_text = g_strdup (gtk_entry_get_text (GTK_ENTRY (widget)));
+					spec_conf_data->csv_spec_conf_used_text = g_strdup (gtk_editable_get_text (GTK_EDITABLE (widget)));
 					csv_rule->csv_spec_lines_list = g_slist_append (csv_rule->csv_spec_lines_list, spec_conf_data);
 				}
 				list = list->next;
@@ -830,7 +830,7 @@ static void csv_template_dialog_response  (GtkDialog *dialog,
 				GSList * new_csv_spec_lines_list = NULL;
 				const gchar *tmp_str;
 
-				tmp_str = gtk_entry_get_text (GTK_ENTRY (priv->entry_csv_rule_name));
+				tmp_str = gtk_editable_get_text (GTK_EDITABLE (priv->entry_csv_rule_name));
 				gsb_data_import_rule_set_name (rule_number, tmp_str);
 				gsb_data_import_rule_set_csv_account_id_col (rule_number,
 															 gtk_spin_button_get_value_as_int (GTK_SPIN_BUTTON
@@ -870,7 +870,7 @@ static void csv_template_dialog_response  (GtkDialog *dialog,
 						widget = line_struct->combobox_used_data;
 						spec_conf_data->csv_spec_conf_used_data = gtk_combo_box_get_active (GTK_COMBO_BOX (widget));
 						widget = line_struct->entry_used_text;
-						spec_conf_data->csv_spec_conf_used_text = g_strdup (gtk_entry_get_text (GTK_ENTRY (widget)));
+						spec_conf_data->csv_spec_conf_used_text = g_strdup (gtk_editable_get_text (GTK_EDITABLE (widget)));
 						new_csv_spec_lines_list = g_slist_append (new_csv_spec_lines_list, spec_conf_data);
 					}
 					else
