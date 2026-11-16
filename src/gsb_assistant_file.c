@@ -559,7 +559,7 @@ static void gsb_assistant_file_change_title ( GtkWidget *title_entry,
 
 	w_etat = (GrisbiWinEtat *) grisbi_win_get_w_etat ();
 
-	text = gtk_entry_get_text (GTK_ENTRY (title_entry));
+	text = gtk_editable_get_text (GTK_EDITABLE (title_entry));
 	if (text && strlen (text))
 		w_etat->accounting_entity = g_strdup (text);
 
@@ -577,11 +577,11 @@ static void gsb_assistant_file_change_title ( GtkWidget *title_entry,
 				  ".gsb",
 				  NULL );
     /* set the new -last title- */
-    g_object_set_data ( G_OBJECT (title_entry),
-			"last_title", g_strdup (gtk_entry_get_text (GTK_ENTRY (title_entry))));
+    g_object_set_data (G_OBJECT (title_entry),
+			"last_title", g_strdup (gtk_editable_get_text (GTK_EDITABLE (title_entry))));
 
     if ( strcmp ( last_filename,
-		  gtk_entry_get_text (GTK_ENTRY (filename_entry))))
+		  gtk_editable_get_text (GTK_EDITABLE (filename_entry))))
     {
 	/* there is a difference between the last title and the filename,
 	 * so juste free the memory and do nothing */
@@ -593,11 +593,11 @@ static void gsb_assistant_file_change_title ( GtkWidget *title_entry,
      * so we change it */
     g_free (last_filename);
 
-    if ( strlen ( gtk_entry_get_text (GTK_ENTRY (title_entry) ) ) )
+    if ( strlen ( gtk_editable_get_text (GTK_EDITABLE (title_entry) ) ) )
     {
 	new_filename = g_strconcat ( gsb_dirs_get_default_dir (),
 				     G_DIR_SEPARATOR_S,
-				     gtk_entry_get_text (GTK_ENTRY (title_entry)),
+				     gtk_editable_get_text (GTK_EDITABLE (title_entry)),
 				     ".gsb",
 				     NULL );
     }
@@ -648,11 +648,11 @@ static gboolean gsb_assistant_file_choose_filename ( GtkWidget *button,
 	gtk_dialog_add_action_widget (GTK_DIALOG (dialog), button_OK, GTK_RESPONSE_ACCEPT);
 	gtk_widget_set_can_default (button_OK, TRUE);
 
-    tmpstr = g_path_get_basename (gtk_entry_get_text (GTK_ENTRY (entry)));
+    tmpstr = g_path_get_basename (gtk_editable_get_text (GTK_EDITABLE (entry)));
     gtk_file_chooser_set_current_name ( GTK_FILE_CHOOSER ( dialog ), tmpstr );
     g_free (tmpstr);
 
-    tmpstr = g_path_get_dirname (gtk_entry_get_text (GTK_ENTRY (entry)));
+    tmpstr = g_path_get_dirname (gtk_editable_get_text (GTK_EDITABLE (entry)));
     gtk_file_chooser_set_current_folder ( GTK_FILE_CHOOSER ( dialog ), tmpstr );
     g_free (tmpstr);
 
