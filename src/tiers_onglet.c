@@ -373,7 +373,7 @@ static gboolean edit_payee (GtkTreeView * view)
          GTK_ENTRY (entry_name)), FALSE) == payee_number)
         {
             gsb_data_payee_set_name (payee_number,
-                        gtk_entry_get_text (GTK_ENTRY (entry_name)));
+                        gtk_editable_get_text (GTK_EDITABLE (entry_name)));
             break;
         }
         else
@@ -383,7 +383,7 @@ static gboolean edit_payee (GtkTreeView * view)
             message = g_strdup_printf (_("You tried to rename current payee to '%s' "
                             "but this payee already exists.  Please "
                             "choose another name."),
-                            gtk_entry_get_text (GTK_ENTRY (entry_name)));
+                            gtk_editable_get_text (GTK_EDITABLE (entry_name)));
             dialogue_warning_hint (message, _("Payee already exists"));
             g_free (message);
         }
@@ -394,7 +394,7 @@ static gboolean edit_payee (GtkTreeView * view)
                         gsb_editable_text_view_get_content (entry_description));
 
 	/* set search options */
-	gsb_data_payee_set_search_string (payee_number, gtk_entry_get_text (GTK_ENTRY (search_entry)));
+	gsb_data_payee_set_search_string (payee_number, gtk_editable_get_text (GTK_EDITABLE (search_entry)));
 	gsb_data_payee_set_ignore_case (payee_number,
 									gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (check_option_1)));
 	gsb_data_payee_set_use_regex (payee_number,
