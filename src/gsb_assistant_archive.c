@@ -252,10 +252,10 @@ static gboolean gsb_assistant_archive_update_labels (GtkWidget *assistant)
 			final_gdate = gsb_calendar_entry_get_date (final_date);
 			string = NULL;
 
-			if (!strlen (gtk_entry_get_text (GTK_ENTRY (initial_date))))
+			if (!strlen (gtk_editable_get_text (GTK_EDITABLE (initial_date))))
 				string = dialogue_make_red (_("Please fill the initial date."));
 			if (!string
-				&& !strlen (gtk_entry_get_text (GTK_ENTRY (final_date))))
+				&& !strlen (gtk_editable_get_text (GTK_EDITABLE (final_date))))
 				string = dialogue_make_red (_("Please fill the final date."));
 			if (!string && init_gdate && final_gdate && g_date_compare (init_gdate, final_gdate) > 0)
 				string = dialogue_make_red (_("The initial date is after the final date."));
@@ -433,7 +433,7 @@ static gboolean gsb_assistant_archive_update_labels (GtkWidget *assistant)
 	else if (gtk_notebook_get_current_page (GTK_NOTEBOOK(notebook)) ==
 	 ARCHIVE_ASSISTANT_ARCHIVE_NAME)
 	{
-		if (strlen (gtk_entry_get_text (GTK_ENTRY (name_entry))))
+		if (strlen (gtk_editable_get_text (GTK_EDITABLE (name_entry))))
 			gsb_assistant_sensitive_button_next (assistant, TRUE);
 		else
 			gsb_assistant_sensitive_button_next (assistant, FALSE);
@@ -893,7 +893,7 @@ static gboolean gsb_assistant_archive_switch_to_success (GtkWidget *assistant,
 	}
 
 	/* first, create the archive */
-	archive_number = gsb_data_archive_new (gtk_entry_get_text (GTK_ENTRY (name_entry)));
+	archive_number = gsb_data_archive_new (gtk_editable_get_text (GTK_EDITABLE (name_entry)));
 	if (!archive_number)
 	{
 		gtk_widget_hide (vbox_congratulation);
