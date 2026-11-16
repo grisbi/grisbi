@@ -4834,7 +4834,7 @@ static void traitement_operations_importees (GtkWindow *parent)
 			gint rule_number = 0;
 			gint csv_spec_nbre_lines = 0;
 
-			name = (gchar *) gtk_entry_get_text (GTK_ENTRY (compte->entry_name_rule));
+			name = (gchar *) gtk_editable_get_text (GTK_EDITABLE (compte->entry_name_rule));
 			if (!strlen (name))
 			{
 				/* the user didn't enter a name, propose now */
@@ -5414,7 +5414,7 @@ static gchar **gsb_import_by_rule_ask_filename (gint rule,
 
 	if (gtk_dialog_run (GTK_DIALOG (dialog)) == GTK_RESPONSE_ACCEPT)
 	{
-		array = g_strsplit (gtk_entry_get_text (GTK_ENTRY (entry)), ";", 0);
+		array = g_strsplit (gtk_editable_get_text (GTK_EDITABLE (entry)), ";", 0);
 		a_conf->import_remove_file = gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (check_button));
 	}
 
