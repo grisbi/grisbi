@@ -272,7 +272,7 @@ static void widget_search_tiers_categ_ib_button_search_clicked (GtkButton *butto
 	priv = widget_search_tiers_categ_ib_get_instance_private (dialog);
 
 	/* regarde si on a un text avant toute chose */
-	text = gtk_entry_get_text (GTK_ENTRY (priv->entry_search_str));
+	text = gtk_editable_get_text (GTK_EDITABLE (priv->entry_search_str));
 	if (priv->search_type == 1)
 	{
 		if (text && strlen (text) == 0)
