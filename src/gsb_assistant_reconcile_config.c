@@ -802,7 +802,7 @@ static gboolean gsb_assistant_reconcile_config_page_add_new_reconcile (GtkWidget
 
     /* check if already exist the name */
     if ( gsb_data_reconcile_get_number_by_name (
-     gtk_entry_get_text (GTK_ENTRY (reconcile_name_entry) ) ) )
+     gtk_editable_get_text (GTK_EDITABLE (reconcile_name_entry) ) ) )
     {
         string = dialogue_make_red ( _("That name already exists, please find another one.") );
         gtk_label_set_markup ( GTK_LABEL ( label) , string );
