@@ -221,7 +221,7 @@ static void widget_import_asso_add_button_sensitive (WidgetImportAsso *page)
 	{
 		const gchar *content;
 
-		content= gtk_entry_get_text (GTK_ENTRY (priv->entry_import_asso_search_string));
+		content= gtk_editable_get_text (GTK_EDITABLE (priv->entry_import_asso_search_string));
 		if (!content || !strlen(content))
 			sensitive = FALSE;
 	}
@@ -450,7 +450,7 @@ static void widget_import_asso_add_assoc (GtkWidget *button,
 
 	/* on autorise l'édition du combobox tiers */
 	payee = g_strstrip (g_strdup (gtk_combofix_get_text (GTK_COMBOFIX (priv->combo_import_asso_payee))));
-	search_str = g_strstrip (g_strdup (gtk_entry_get_text (GTK_ENTRY (priv->entry_import_asso_search_string))));
+	search_str = g_strstrip (g_strdup (gtk_editable_get_text (GTK_EDITABLE (priv->entry_import_asso_search_string))));
 
 	/* Sans possibilité de créer le tiers */
 	payee_number = gsb_data_payee_get_number_by_name (payee, FALSE);
@@ -603,7 +603,7 @@ static void widget_import_asso_add_button_clicked (GtkWidget *button,
 	button_label = gtk_button_get_label (GTK_BUTTON (priv->button_import_asso_add));
 	if (g_strcmp0 (button_label, _("Update")) == 0)
 	{
-		search_str = g_strstrip (g_strdup (gtk_entry_get_text (GTK_ENTRY (priv->entry_import_asso_search_string))));
+		search_str = g_strstrip (g_strdup (gtk_editable_get_text (GTK_EDITABLE (priv->entry_import_asso_search_string))));
 		if (strlen (search_str))
 			widget_import_asso_update_assoc (search_str, page);
 		g_free(search_str);
@@ -613,7 +613,7 @@ static void widget_import_asso_add_button_clicked (GtkWidget *button,
 
 	/* on recupère les données */
 	payee_name = g_strstrip (g_strdup (gtk_combofix_get_text (GTK_COMBOFIX (priv->combo_import_asso_payee))));
-	search_str = g_strstrip (g_strdup (gtk_entry_get_text (GTK_ENTRY (priv->entry_import_asso_search_string))));
+	search_str = g_strstrip (g_strdup (gtk_editable_get_text (GTK_EDITABLE (priv->entry_import_asso_search_string))));
 	payee_number = gsb_data_payee_get_number_by_name (payee_name, FALSE);
 
 	/* on ajoute la nouvelle association */
