@@ -1692,11 +1692,11 @@ static gboolean bet_array_start_date_focus_out (GtkWidget *entry,
     gint account_number;
     GDate *date;
 
-    devel_debug (gtk_entry_get_text (GTK_ENTRY (entry)));
+    devel_debug (gtk_editable_get_text (GTK_EDITABLE (entry)));
     gtk_editable_select_region (GTK_EDITABLE (entry), 0, 0);
     account_number = gsb_gui_navigation_get_current_account ();
 
-    date = gsb_parse_date_string (gtk_entry_get_text (GTK_ENTRY (entry)));
+    date = gsb_parse_date_string (gtk_editable_get_text (GTK_EDITABLE (entry)));
     if (gsb_data_account_get_bet_auto_inc_month ( account_number))
     {
         GDate *old_date;
