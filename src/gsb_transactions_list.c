@@ -182,7 +182,7 @@ static void transactions_search_entry_changed (GtkEditable *editable, gpointer u
 	const gchar *text;
 
 	(void) user_data;
-	text = gtk_entry_get_text (GTK_ENTRY (editable));
+	text = gtk_editable_get_text (GTK_EDITABLE (editable));
 	/* keep focus on the entry while editing */
 	gtk_widget_grab_focus (GTK_WIDGET (editable));
 
@@ -254,7 +254,7 @@ static void gsb_transactions_list_update_search_filter (void)
 	account_number = gsb_gui_navigation_get_current_account ();
 
 	if (transactions_search_entry)
-		text = gtk_entry_get_text (GTK_ENTRY (transactions_search_entry));
+		text = gtk_editable_get_text (GTK_EDITABLE (transactions_search_entry));
 	if (text)
 		len = g_utf8_strlen (text, -1);
 
@@ -355,7 +355,7 @@ static gboolean gsb_transactions_list_transaction_match_search (gint transaction
 	if (!transactions_search_entry)
 		return TRUE;
 
-	needle = gtk_entry_get_text (GTK_ENTRY (transactions_search_entry));
+	needle = gtk_editable_get_text (GTK_EDITABLE (transactions_search_entry));
 	if (!needle)
 		return TRUE;
 	if (g_utf8_strlen (needle, -1) < TRANSACTIONS_SEARCH_MIN_CHARS)
