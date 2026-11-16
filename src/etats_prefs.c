@@ -2623,7 +2623,7 @@ void etats_prefs_recupere_info_onglet_affichage_generalites (GtkWidget *etats_pr
 	priv = etats_prefs_get_instance_private (ETATS_PREFS (etats_prefs));
 
 	/* on récupère le nom de l'état */
-	text = gtk_entry_get_text (GTK_ENTRY (priv->entree_nom_etat));
+	text = gtk_editable_get_text (GTK_EDITABLE (priv->entree_nom_etat));
 
 	if (strlen (text) && strcmp (text, gsb_data_report_get_report_name (report_number)))
 	{
