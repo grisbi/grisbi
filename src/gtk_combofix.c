@@ -203,7 +203,7 @@ static void gtk_combofix_completion_choose_first_item (GtkWidget *entry)
 
 	completion = gtk_entry_get_completion (GTK_ENTRY (entry));
 	model = gtk_entry_completion_get_model (completion);
-	key = gtk_entry_get_text (GTK_ENTRY (entry));
+	key = gtk_editable_get_text (GTK_EDITABLE (entry));
 
 	if (gtk_tree_model_get_iter_first (model, &iter))
 	{
@@ -310,7 +310,7 @@ static gboolean  gtk_combofix_completion_match_func (GtkEntryCompletion *complet
 	if (!text)
 		return FALSE;
 
-	search = gtk_entry_get_text (GTK_ENTRY (gtk_entry_completion_get_entry (completion)));
+	search = gtk_editable_get_text (GTK_EDITABLE (gtk_entry_completion_get_entry (completion)));
 	if (!search)
 		return FALSE;
 
@@ -964,7 +964,7 @@ static gboolean gtk_combofix_focus_in (GtkWidget *entry,
 
     priv = gtk_combofix_get_instance_private (combofix);
 
-    text = gtk_entry_get_text (GTK_ENTRY (priv->entry));
+    text = gtk_editable_get_text (GTK_EDITABLE (priv->entry));
 
     if (priv->old_entry && strlen (priv->old_entry))
         g_free (priv->old_entry);
@@ -1302,7 +1302,7 @@ static gboolean gtk_combofix_key_press_event (GtkWidget *entry,
 		case GDK_KEY_Return :
 			/* we get the current selection */
 			if (gtk_widget_get_visible (priv->popup)
-				&& strlen (gtk_entry_get_text (GTK_ENTRY (priv->entry))) == 0)
+				&& strlen (gtk_editable_get_text (GTK_EDITABLE (priv->entry))) == 0)
 			{
 			   if (!gtk_combofix_choose_selection (combofix))
 				{
@@ -1312,7 +1312,7 @@ static gboolean gtk_combofix_key_press_event (GtkWidget *entry,
 					gtk_editable_select_region (GTK_EDITABLE (priv->entry), 0, 0);
 				}
 			}
-			else if ((gint) strlen (gtk_entry_get_text (GTK_ENTRY (priv->entry))) >=
+			else if ((gint) strlen (gtk_editable_get_text (GTK_EDITABLE (priv->entry))) >=
 					 a_conf->completion_minimum_key_length)
 			{
 				gtk_combofix_completion_choose_first_item (entry);
@@ -2006,7 +2006,14 @@ GtkWidget *gtk_combofix_get_entry (GtkComboFix *combofix)
  **/
 const gchar *gtk_combofix_get_text (GtkComboFix *combofix)
 {
-    return (gtk_entry_get_text (GTK_ENTRY (gtk_combofix_get_entry(combofix))));
+    GtkComboFixPrivate *priv;
+
+    priv = gtk_combofix_get_instance_private (combofix);
+
+    g_return_val_if_fail (combofix , NULL);
+    g_return_val_if_fail (GTK_IS_COMBOFIX (combofix), NULL);
+
+    return (gtk_editable_get_text (GTK_EDITABLE (priv->entry)));
 }
 
 /**
