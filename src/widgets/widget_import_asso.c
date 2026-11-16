@@ -655,12 +655,14 @@ static void widget_import_asso_add_button_clicked (GtkWidget *button,
  * \return FALSE
  **/
 static gboolean widget_import_asso_search_entry_key_press_event (GtkWidget *widget,
-																 GdkEventKey *ev,
+																 GdkEvent *ev,
 																 WidgetImportAsso *page)
 {
 	const gchar *tmp_str;
+	guint keyval;
 
-	switch (ev->keyval)
+	keyval = gdk_key_event_get_keyval (ev);
+	switch (keyval)
 	{
 		case GDK_KEY_KP_Enter :
 		case GDK_KEY_Return :
