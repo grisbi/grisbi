@@ -408,7 +408,7 @@ gboolean widget_cmp_amount_get_data (GtkWidget *widget,
 	/* get amount 1 if comparison_number <= 5 */
 	if (comparison_number <= 5)
 	{
-		tmp_str = gtk_entry_get_text (GTK_ENTRY (priv->entry_first_amount));
+		tmp_str = gtk_editable_get_text (GTK_EDITABLE (priv->entry_first_amount));
 		if (strlen (tmp_str))
 		{
 			number = utils_real_get_from_string (tmp_str);
@@ -432,7 +432,7 @@ gboolean widget_cmp_amount_get_data (GtkWidget *widget,
 		/* get amount 2 if comparison_number <= 5 */
 		if (comparison_number <= 5)
 		{
-			tmp_str = gtk_entry_get_text (GTK_ENTRY (priv->entry_second_amount));
+			tmp_str = gtk_editable_get_text (GTK_EDITABLE (priv->entry_second_amount));
 			number = utils_real_get_from_string (tmp_str);
 			gsb_data_report_amount_comparison_set_second_amount (amount_cmp_number, number);
 
