@@ -359,7 +359,7 @@ static void gsb_select_icon_entry_text_changed (GtkComboBox *entry,
     const gchar *tmp_str;
     gchar *ptr;
 
-    tmp_str = gtk_entry_get_text (GTK_ENTRY (gtk_bin_get_child (GTK_BIN (entry))));
+    tmp_str = gtk_editable_get_text (GTK_EDITABLE (gtk_bin_get_child (GTK_BIN (entry))));
     devel_debug (tmp_str);
 
     ptr = g_strstr_len (tmp_str, -1, path_icon);
