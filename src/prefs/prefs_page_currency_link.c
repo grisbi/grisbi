@@ -605,7 +605,7 @@ void prefs_page_currency_link_widget_link_changed (GtkWidget *widget,
 		const gchar *entry_str;
 
 		entry_exchange = widget;
-		entry_str = gtk_entry_get_text (GTK_ENTRY (entry_exchange));
+		entry_str = gtk_editable_get_text (GTK_EDITABLE (entry_exchange));
 		number = utils_real_get_from_string (entry_str);
 		if (number.exponent > 8)
 			gtk_entry_set_max_length (GTK_ENTRY (entry_exchange), (gint) strlen (entry_str - 1));
