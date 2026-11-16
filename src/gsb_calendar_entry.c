@@ -351,7 +351,7 @@ static gboolean gsb_calendar_entry_changed (GtkWidget *entry,
 		return FALSE;
 
 	/* if nothing in the entry, keep the normal style */
-	if (!strlen (gtk_entry_get_text (GTK_ENTRY (entry))))
+	if (!strlen (gtk_editable_get_text (GTK_EDITABLE (entry))))
 	{
 		gsb_calendar_entry_set_color (entry, TRUE);
 
@@ -359,7 +359,7 @@ static gboolean gsb_calendar_entry_changed (GtkWidget *entry,
 	}
 
 	/* to check the date, we just try to see if can have a dote from the entry */
-	date = gsb_date_get_last_entry_date (gtk_entry_get_text (GTK_ENTRY (entry)));
+	date = gsb_date_get_last_entry_date (gtk_editable_get_text (GTK_EDITABLE (entry)));
 
 	if (date)
 	{
@@ -417,7 +417,7 @@ static void gsb_calendar_entry_step_date (GtkWidget *entry,
 	if (!gsb_date_check_and_complete_entry (entry, TRUE))
 		return;
 
-	date = gsb_date_get_last_entry_date (gtk_entry_get_text (GTK_ENTRY (entry)));
+	date = gsb_date_get_last_entry_date (gtk_editable_get_text (GTK_EDITABLE (entry)));
 
 	switch (movement)
 	{
@@ -658,7 +658,7 @@ GDate *gsb_calendar_entry_get_date (GtkWidget *entry)
 	if (!entry || !GTK_IS_ENTRY (entry) || !gsb_date_check_entry (entry))
 		return NULL;
 
-	date = gsb_date_get_last_entry_date (gtk_entry_get_text (GTK_ENTRY (entry)));
+	date = gsb_date_get_last_entry_date (gtk_editable_get_text (GTK_EDITABLE (entry)));
 		return date;
 }
 
