@@ -142,7 +142,7 @@ static gboolean export_entry_csv_separators_changed (GtkEntry *entry,
     gint index = 0;
 
     combobox = g_object_get_data (G_OBJECT(entry), "combobox");
-    separator = g_strdup (gtk_entry_get_text (GTK_ENTRY (entry)));
+    separator = g_strdup (gtk_editable_get_text (GTK_EDITABLE (entry)));
 
 	if (strlen (separator) > 0)
     {
