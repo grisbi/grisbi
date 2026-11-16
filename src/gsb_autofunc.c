@@ -190,7 +190,7 @@ static void gsb_autofunc_entry_changed (GtkWidget *entry,
 		return;
 
     number_for_func = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (entry), "number_for_func"));
-    default_func (number_for_func, gtk_entry_get_text (GTK_ENTRY (entry)));
+    default_func (number_for_func, gtk_editable_get_text (GTK_EDITABLE (entry)));
 
     /* Mark file as modified */
     gsb_file_set_modified (TRUE);
@@ -216,7 +216,7 @@ static void gsb_autofunc_int_changed (GtkWidget *entry,
 		return;
 
     number_for_func = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (entry), "number_for_func"));
-    default_func (number_for_func, utils_str_atoi (gtk_entry_get_text (GTK_ENTRY (entry))));
+    default_func (number_for_func, utils_str_atoi (gtk_editable_get_text (GTK_EDITABLE (entry))));
 
     /* Mark file as modified */
     gsb_file_set_modified (TRUE);
@@ -242,7 +242,7 @@ static void gsb_autofunc_real_changed (GtkWidget *entry,
 		return;
 
     number_for_func = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (entry), "number_for_func"));
-    default_func (number_for_func, utils_real_get_from_string (gtk_entry_get_text (GTK_ENTRY (entry))));
+    default_func (number_for_func, utils_real_get_from_string (gtk_editable_get_text (GTK_EDITABLE (entry))));
 
     /* Mark file as modified */
     gsb_file_set_modified (TRUE);
