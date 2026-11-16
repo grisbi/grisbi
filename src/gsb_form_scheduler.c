@@ -314,7 +314,7 @@ static gint gsb_form_scheduler_get_frequency_user (void)
 	if (!entry || gsb_form_widget_check_empty (entry))
 		return 0;
 
-	return utils_str_atoi (gtk_entry_get_text (GTK_ENTRY (entry)));
+	return utils_str_atoi (gtk_editable_get_text (GTK_EDITABLE (entry)));
 }
 
 /**
@@ -1094,7 +1094,7 @@ gboolean gsb_form_scheduler_entry_lose_focus (GtkWidget *entry,
 	switch (element_number)
 	{
 		case  SCHEDULED_FORM_LIMIT_DATE:
-			if (!strlen (gtk_entry_get_text (GTK_ENTRY (entry))))
+			if (!strlen (gtk_editable_get_text (GTK_EDITABLE (entry))))
 			{
 				gsb_form_widget_set_empty (entry, TRUE);
 				gtk_entry_set_placeholder_text (GTK_ENTRY (entry), _("Limit date"));
@@ -1103,7 +1103,7 @@ gboolean gsb_form_scheduler_entry_lose_focus (GtkWidget *entry,
 			{
 					gchar *tmp_str;
 
-					tmp_str = g_strdup_printf (_("Invalid date %s"), gtk_entry_get_text (GTK_ENTRY (entry)));
+					tmp_str = g_strdup_printf (_("Invalid date %s"), gtk_editable_get_text (GTK_EDITABLE (entry)));
 					dialogue_error (tmp_str);
 					g_free(tmp_str);
 					gtk_editable_delete_text (GTK_EDITABLE (entry), 0, -1);
@@ -1114,7 +1114,7 @@ gboolean gsb_form_scheduler_entry_lose_focus (GtkWidget *entry,
 			break;
 
 		case  SCHEDULED_FORM_FREQUENCY_USER_ENTRY:
-			if (!strlen (gtk_entry_get_text (GTK_ENTRY (entry))))
+			if (!strlen (gtk_editable_get_text (GTK_EDITABLE (entry))))
 				gtk_entry_set_placeholder_text (GTK_ENTRY (entry), _("Own frequency"));
 			break;
 
