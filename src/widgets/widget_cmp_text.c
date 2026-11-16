@@ -465,7 +465,7 @@ gboolean widget_cmp_text_get_data (GtkWidget *widget,
 													  (GTK_COMBO_BOX (priv->button_operator)));
 
 		/* on récupère le texte si il existe */
-		tmp_str = gtk_entry_get_text (GTK_ENTRY (priv->entry_text));
+		tmp_str = gtk_editable_get_text (GTK_EDITABLE (priv->entry_text));
 		gsb_data_report_text_comparison_set_text (text_cmp_number, tmp_str);
 
 		/* pour compatibilité avec ancienne version */
@@ -482,7 +482,7 @@ gboolean widget_cmp_text_get_data (GtkWidget *widget,
 															  gtk_combo_box_get_active
 															  (GTK_COMBO_BOX (priv->button_first_comparison)));
 
-		tmp_str = gtk_entry_get_text (GTK_ENTRY (priv->entry_first_amount));
+		tmp_str = gtk_editable_get_text (GTK_EDITABLE (priv->entry_first_amount));
 		gsb_data_report_text_comparison_set_first_amount (text_cmp_number, utils_str_atoi (tmp_str));
 
 		if (index < 3)	/* on traite deux lignes */
@@ -491,7 +491,7 @@ gboolean widget_cmp_text_get_data (GtkWidget *widget,
 																   gtk_combo_box_get_active
 																   (GTK_COMBO_BOX (priv->button_second_comparison)));
 
-			tmp_str = gtk_entry_get_text (GTK_ENTRY (priv->entry_second_amount));
+			tmp_str = gtk_editable_get_text (GTK_EDITABLE (priv->entry_second_amount));
 			gsb_data_report_text_comparison_set_second_amount (text_cmp_number, utils_str_atoi (tmp_str));
 		}
 
