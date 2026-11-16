@@ -27,6 +27,9 @@
 
 #include <glib/gi18n.h>
 
+/* IGNORE DEPRECATED */
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+
 /*START_INCLUDE*/
 #include "widget_currency_popup.h"
 #include "gsb_currency_popup.h"
