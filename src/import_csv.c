@@ -1828,7 +1828,7 @@ gboolean csv_import_change_separator (GtkEntry *entry,
 	devel_debug (NULL);
 	w_etat = grisbi_win_get_w_etat ();
 	combobox = g_object_get_data (G_OBJECT(entry), "combobox");
-	separator = g_strdup (gtk_entry_get_text (GTK_ENTRY (entry)));
+	separator = g_strdup (gtk_editable_get_text (GTK_EDITABLE (entry)));
 
 	if (strlen (separator) > 0)
 	{
