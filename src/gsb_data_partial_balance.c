@@ -283,8 +283,8 @@ dialog_return:
         gint partial_balance_number;
         gint position;
 
-        name = gtk_entry_get_text ( GTK_ENTRY ( entry_name ) );
-        liste_cptes = gtk_entry_get_text ( GTK_ENTRY ( entry_list ) );
+        name = gtk_editable_get_text (GTK_EDITABLE ( entry_name ) );
+        liste_cptes = gtk_editable_get_text (GTK_EDITABLE ( entry_list ) );
 
         if ( strlen ( name ) && strlen ( liste_cptes )
          &&
@@ -399,8 +399,8 @@ dialog_return:
         const gchar *name, *new_liste_cptes;
         gint position;
 
-        name = gtk_entry_get_text ( GTK_ENTRY ( entry_name ) );
-        new_liste_cptes = gtk_entry_get_text ( GTK_ENTRY ( entry_list ) );
+        name = gtk_editable_get_text (GTK_EDITABLE ( entry_name ) );
+        new_liste_cptes = gtk_editable_get_text (GTK_EDITABLE ( entry_list ) );
 
         if ( strlen ( name ) && strlen (new_liste_cptes) &&
          g_utf8_strchr  (new_liste_cptes, -1, ';' ) )
@@ -1229,7 +1229,7 @@ gboolean gsb_partial_balance_select_account ( GtkTreeSelection *selection,
 {
     GList *list;
 
-    if ( strlen ( gtk_entry_get_text ( GTK_ENTRY ( entry ) ) ) > 0 )
+    if ( strlen ( gtk_editable_get_text (GTK_EDITABLE ( entry ) ) ) > 0 )
         gtk_entry_set_text ( GTK_ENTRY ( entry ), "" );
 
     list = gtk_tree_selection_get_selected_rows ( selection, NULL );
@@ -1245,11 +1245,11 @@ gboolean gsb_partial_balance_select_account ( GtkTreeSelection *selection,
             {
                 gtk_tree_model_get_iter ( model, &iter, list -> data );
                 gtk_tree_model_get ( model, &iter, 1, &account_nb, -1);
-                if ( strlen ( gtk_entry_get_text ( GTK_ENTRY ( entry ) ) ) > 0 )
+                if ( strlen ( gtk_editable_get_text (GTK_EDITABLE ( entry ) ) ) > 0 )
                 {
 					gchar *tmp_str = g_strdup_printf ( "%d", account_nb );
                     gtk_entry_set_text ( GTK_ENTRY ( entry ),
-                                g_strconcat ( gtk_entry_get_text ( GTK_ENTRY ( entry ) ), ";",
+                                g_strconcat ( gtk_editable_get_text (GTK_EDITABLE ( entry ) ), ";",
                                 tmp_str, NULL));
 					g_free(tmp_str);
                 }
@@ -1274,11 +1274,11 @@ gboolean gsb_partial_balance_select_account ( GtkTreeSelection *selection,
 
             gtk_tree_model_get_iter ( model, &iter, list -> data );
             gtk_tree_model_get ( model, &iter, 1, &account_nb, -1);
-            if ( strlen ( gtk_entry_get_text ( GTK_ENTRY ( entry ) ) ) > 0 )
+            if ( strlen ( gtk_editable_get_text (GTK_EDITABLE ( entry ) ) ) > 0 )
             {
 				gchar *tmp_str1, *tmp_str2;
 				tmp_str1 = g_strdup_printf ( "%d", account_nb );
-				tmp_str2 = g_strconcat ( gtk_entry_get_text ( GTK_ENTRY ( entry ) ), ";",
+				tmp_str2 = g_strconcat ( gtk_editable_get_text (GTK_EDITABLE ( entry ) ), ";",
 										tmp_str1, NULL );
                 gtk_entry_set_text ( GTK_ENTRY ( entry ), tmp_str2);
 				g_free(tmp_str1);
