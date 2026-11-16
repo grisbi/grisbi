@@ -365,13 +365,16 @@ static void widget_search_tiers_categ_ib_entry_changed  (GtkWidget *entry,
  * \return
  **/
 static gboolean widget_search_tiers_categ_ib_entry_key_press_event  (GtkWidget *entry,
-																	 GdkEventKey *ev,
+																	 GdkEvent *ev,
 																	 WidgetSearchTiersCategIb *dialog)
 {
 	WidgetSearchTiersCategIbPrivate *priv;
 
+	guint keyval;
+
 	priv = widget_search_tiers_categ_ib_get_instance_private (dialog);
-	switch (ev->keyval)
+	keyval = gdk_key_event_get_keyval (ev);
+	switch (keyval)
     {
 		case GDK_KEY_KP_Enter :
 		case GDK_KEY_Return :
