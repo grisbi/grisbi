@@ -178,8 +178,8 @@ static void widget_account_property_bank_data_show (gboolean show,
 
 	if (show)
 	{
-		gtk_widget_show (GTK_WIDGET (priv->hbox_bank_codes));
-		gtk_widget_show (GTK_WIDGET (priv->hbox_account_number_key));
+		gtk_widget_set_visible (GTK_WIDGET (priv->hbox_bank_codes), TRUE);
+		gtk_widget_set_visible (GTK_WIDGET (priv->hbox_account_number_key), TRUE);
 	}
 	else
 	{
