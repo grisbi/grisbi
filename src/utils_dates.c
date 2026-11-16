@@ -354,7 +354,7 @@ gboolean gsb_date_check_and_complete_entry (GtkWidget *entry,
     if (gsb_form_widget_check_empty (entry))
         return (TRUE);
 
-    string = gtk_entry_get_text (GTK_ENTRY (entry));
+    string = gtk_editable_get_text (GTK_EDITABLE (entry));
     if (!string)
         return FALSE;
 
@@ -398,7 +398,7 @@ gboolean gsb_date_check_entry (GtkWidget *entry)
     if (!entry)
         return FALSE;
 
-    string = gtk_entry_get_text (GTK_ENTRY (entry));
+    string = gtk_editable_get_text (GTK_EDITABLE (entry));
     if (!string || strlen (string) == 0)
         return FALSE;
 
