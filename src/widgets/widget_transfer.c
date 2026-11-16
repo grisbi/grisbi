@@ -474,7 +474,7 @@ static void widget_transfert_calendar_entry_changed (GtkWidget *entry,
 	}
 
 	/* if nothing in the entry, keep the normal style */
-	if (!strlen (gtk_entry_get_text (GTK_ENTRY (entry))))
+	if (!strlen (gtk_editable_get_text (GTK_EDITABLE (entry))))
 	{
 		priv->valid_card_date = FALSE;
 
@@ -482,7 +482,7 @@ static void widget_transfert_calendar_entry_changed (GtkWidget *entry,
 	}
 
 	/* to check the date, we just try to see if can have a dote from the entry */
-	date = gsb_date_get_last_entry_date (gtk_entry_get_text (GTK_ENTRY (entry)));
+	date = gsb_date_get_last_entry_date (gtk_editable_get_text (GTK_EDITABLE (entry)));
 
 	if (date)
 	{
@@ -612,7 +612,7 @@ static gboolean widget_transfert_div_entry_focus_out (GtkWidget *entry,
 	switch (element_number)
 	{
 		case BET_TRANSFER_PAYEE:
-			if (strlen (gtk_entry_get_text (GTK_ENTRY (entry))))
+			if (strlen (gtk_editable_get_text (GTK_EDITABLE (entry))))
 			{
 				utils_set_image_with_state (widget,TRUE);
 				gtk_dialog_set_response_sensitive (GTK_DIALOG (dialog), GTK_RESPONSE_OK, TRUE);
@@ -628,7 +628,7 @@ static gboolean widget_transfert_div_entry_focus_out (GtkWidget *entry,
 			break;
 
 		case BET_TRANSFER_CARD_CATEGORY:
-			if (strlen (gtk_entry_get_text (GTK_ENTRY (entry))))
+			if (strlen (gtk_editable_get_text (GTK_EDITABLE (entry))))
 			{
 				utils_set_image_with_state (widget,TRUE);
 				gtk_dialog_set_response_sensitive (GTK_DIALOG (dialog), GTK_RESPONSE_OK, TRUE);
@@ -652,7 +652,7 @@ static gboolean widget_transfert_div_entry_focus_out (GtkWidget *entry,
 			break;
 
 		case BET_TRANSFER_MAIN_CATEGORY:
-			if (strlen (gtk_entry_get_text (GTK_ENTRY (entry))))
+			if (strlen (gtk_editable_get_text (GTK_EDITABLE (entry))))
 			{
 				utils_set_image_with_state (widget,TRUE);
 				gtk_dialog_set_response_sensitive (GTK_DIALOG (dialog), GTK_RESPONSE_OK, TRUE);
@@ -676,7 +676,7 @@ static gboolean widget_transfert_div_entry_focus_out (GtkWidget *entry,
 			break;
 
 		case BET_TRANSFER_CARD_BUDGET:
-			if (strlen (gtk_entry_get_text (GTK_ENTRY (entry))))
+			if (strlen (gtk_editable_get_text (GTK_EDITABLE (entry))))
 			{
 				utils_set_image_with_state (widget,TRUE);
 				gtk_dialog_set_response_sensitive (GTK_DIALOG (dialog), GTK_RESPONSE_OK, TRUE);
@@ -700,7 +700,7 @@ static gboolean widget_transfert_div_entry_focus_out (GtkWidget *entry,
 			break;
 
 		case BET_TRANSFER_MAIN_BUDGET:
-			if (strlen (gtk_entry_get_text (GTK_ENTRY (entry))))
+			if (strlen (gtk_editable_get_text (GTK_EDITABLE (entry))))
 			{
 				utils_set_image_with_state (widget,TRUE);
 				gtk_dialog_set_response_sensitive (GTK_DIALOG (dialog), GTK_RESPONSE_OK, TRUE);
