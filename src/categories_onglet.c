@@ -868,15 +868,15 @@ gboolean edit_category (GtkTreeView *tree_view)
 
 	if ((sub_category_number > 0 &&
 	       gsb_data_category_get_sub_category_number_by_name (category_number,
-								   gtk_entry_get_text (GTK_ENTRY (entry)),
+								   gtk_editable_get_text (GTK_EDITABLE (entry)),
 								   FALSE) &&
 	       gsb_data_category_get_sub_category_number_by_name (category_number,
-								   gtk_entry_get_text (GTK_ENTRY (entry)),
+								   gtk_editable_get_text (GTK_EDITABLE (entry)),
 								   FALSE) != sub_category_number) ||
 	     (sub_category_number <= 0 &&
-	       gsb_data_category_get_number_by_name (gtk_entry_get_text (GTK_ENTRY (entry)),
+	       gsb_data_category_get_number_by_name (gtk_editable_get_text (GTK_EDITABLE (entry)),
 						      FALSE, 0) &&
-	       gsb_data_category_get_number_by_name (gtk_entry_get_text (GTK_ENTRY (entry)),
+	       gsb_data_category_get_number_by_name (gtk_editable_get_text (GTK_EDITABLE (entry)),
 						      FALSE, 0) != category_number))
 	{
 	    gchar * message;
@@ -885,14 +885,14 @@ gboolean edit_category (GtkTreeView *tree_view)
 		message = g_strdup_printf (_("You tried to rename current sub-category to '%s' "
 					      "but this sub-category already exists. Please "
 					      "choose another name."),
-					    gtk_entry_get_text (GTK_ENTRY (entry)));
+					    gtk_editable_get_text (GTK_EDITABLE (entry)));
 	    }
 	    else
 	    {
 		message = g_strdup_printf (_("You tried to rename current category to '%s' "
 					      "but this category already exists. Please "
 					      "choose another name."),
-					    gtk_entry_get_text (GTK_ENTRY (entry)));
+					    gtk_editable_get_text (GTK_EDITABLE (entry)));
 	    }
 	    dialogue_warning_hint (message, _("Category already exists"));
 	    g_free (message);
@@ -903,12 +903,12 @@ gboolean edit_category (GtkTreeView *tree_view)
 	    {
 		gsb_data_category_set_sub_category_name (category_number,
 							  sub_category_number,
-							  gtk_entry_get_text (GTK_ENTRY (entry)));
+							  gtk_editable_get_text (GTK_EDITABLE (entry)));
 	    }
 	    else
 	    {
 		gsb_data_category_set_name (category_number,
-					     gtk_entry_get_text (GTK_ENTRY (entry)));
+					     gtk_editable_get_text (GTK_EDITABLE (entry)));
 	    }
 	    break;
 	}
