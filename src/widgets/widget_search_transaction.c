@@ -564,7 +564,7 @@ static void widget_search_transaction_button_search_clicked (GtkButton *button,
 	priv = widget_search_transaction_get_instance_private (dialog);
 
 	/* regarde si on a un text avant toute chose */
-	text = gtk_entry_get_text (GTK_ENTRY (priv->entry_search_str));
+	text = gtk_editable_get_text (GTK_EDITABLE (priv->entry_search_str));
 	if (strlen (text) == 0)
 	{
 		gchar *tmp_str1;
