@@ -14,7 +14,7 @@ void        gsb_file_load_budgetary_part            (const gchar **attribute_nam
 													 const gchar **attribute_values);
 void        gsb_file_load_category_part				(const gchar **attribute_names,
 													 const gchar **attribute_values);
-	void        gsb_file_load_error					(GMarkupParseContext *context,
+void        gsb_file_load_error						(GMarkupParseContext *context,
 													 GError *error,
 													 gpointer user_data);
 gboolean    gsb_file_load_open_file					(const gchar *filename);
@@ -28,4 +28,3 @@ void		gsb_file_load_text_comparison_part		(const gchar **attribute_names,
 													 const gchar **attribute_values);
 /* END_DECLARATION */
 #endif
-
