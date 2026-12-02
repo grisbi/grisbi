@@ -634,12 +634,10 @@ static gboolean gsb_file_save_file (gint origine)
         result = gsb_file_dialog_save (filename, origine);
         if (result == GTK_RESPONSE_NO)
 		{
-			gsb_file_set_modified (FALSE);
             return (TRUE);
 		}
 		else if (result != GTK_RESPONSE_OK)
 		{
-			//~ gsb_file_set_modified (FALSE);
             return (FALSE);
 		}
     }
