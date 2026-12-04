@@ -2252,7 +2252,7 @@ gboolean gsb_data_transaction_remove_transaction (gint transaction_number)
 
 				transactions_list = g_slist_remove (transactions_list, contra_transaction);
 				complete_transactions_list = g_slist_remove (complete_transactions_list, contra_transaction);
-				active_transactions_list = g_slist_remove (active_transactions_list, transaction);
+				active_transactions_list = g_slist_remove (active_transactions_list, contra_transaction);
 				gsb_data_transaction_free (contra_transaction);
 			}
 
@@ -2264,7 +2264,7 @@ gboolean gsb_data_transaction_remove_transaction (gint transaction_number)
 
 			transactions_list = g_slist_remove (transactions_list, child_transaction);
 			complete_transactions_list = g_slist_remove (complete_transactions_list, child_transaction);
-			active_transactions_list = g_slist_remove (active_transactions_list, transaction);
+			active_transactions_list = g_slist_remove (active_transactions_list, child_transaction);
 			gsb_data_transaction_free (child_transaction);
 			tmp_list = tmp_list->next;
 		}
