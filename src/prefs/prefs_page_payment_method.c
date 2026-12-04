@@ -915,8 +915,6 @@ static void prefs_page_payment_method_add_clicked (GtkWidget *button,
 	GtkTreeIter *final;
 	GtkTreeIter parent;
 	GtkTreeIter root;
-	GtkTreePath *final_path;
-	GtkTreePath *tree_path;
 	gint account_number;
 	gint payment_number;
 	gint type_final;
@@ -1007,18 +1005,6 @@ static void prefs_page_payment_method_add_clicked (GtkWidget *button,
 						PAYMENT_METHOD_VISIBLE_COLUMN, type_final != 0,
 						PAYMENT_METHOD_NUMBER_COLUMN, payment_number,
 						-1);
-
-    tree_path = gtk_tree_model_get_path (GTK_TREE_MODEL (model), &iter);
-    gtk_tree_model_row_inserted (GTK_TREE_MODEL (model), tree_path, &iter);
-
-    /* Select and view new position */
-    final_path = gtk_tree_model_get_path (GTK_TREE_MODEL (model), final);
-    if (!gtk_tree_view_row_expanded (GTK_TREE_VIEW (tree_view), final_path))
-        gtk_tree_view_expand_to_path (GTK_TREE_VIEW (tree_view), final_path);
-    gtk_tree_path_free (final_path);
-    gtk_tree_selection_select_iter (selection, &iter);
-    gtk_tree_view_scroll_to_cell (GTK_TREE_VIEW (tree_view), tree_path, NULL, TRUE, 0.5, 0);
-    gtk_tree_path_free (tree_path);
 
     /* add to the sorted list */
     gsb_data_account_sort_list_add (account_number, payment_number);
