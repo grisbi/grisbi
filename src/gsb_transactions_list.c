@@ -4454,6 +4454,8 @@ gboolean gsb_transactions_list_transaction_visible (gpointer transaction_ptr,
 			else
 				return FALSE;
 		}
+		else
+			return FALSE;
 	}
 
 	/* we don't check now for the separator, because it won't be shown if the transaction
