@@ -3338,11 +3338,11 @@ gchar *gsb_transactions_list_grep_cell_content (gint transaction_number,
 			/* give the amount of the transaction on the transaction currency */
 			if ((cell_content_number == ELEMENT_DEBIT
 				 &&
-				 gsb_data_transaction_get_amount (transaction_number).mantissa < 0)
+				 gsb_data_transaction_get_amount (transaction_number).mantissa <= 0)
 				||
 				(cell_content_number == ELEMENT_CREDIT
 				 &&
-				 gsb_data_transaction_get_amount (transaction_number).mantissa >= 0))
+				 gsb_data_transaction_get_amount (transaction_number).mantissa > 0))
 				return utils_real_get_string_with_currency (gsb_real_abs (gsb_data_transaction_get_amount
 																		  (transaction_number)),
 															gsb_data_transaction_get_currency_number
