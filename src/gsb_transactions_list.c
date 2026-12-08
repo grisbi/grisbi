@@ -1043,7 +1043,9 @@ static gboolean gsb_transactions_list_button_press (GtkWidget *tree_view,
 			|| ((ev->state & GDK_CONTROL_MASK) == GDK_CONTROL_MASK)))
     {
 		gsb_transactions_list_switch_mark (transaction_number);
-		transaction_list_set_balances ();
+		if (! w_run->equilibrage)
+			/* the case (w_run->equilibrage == TRUE) is already handled in gsb_transactions_list_switch_mark() */
+			transaction_list_set_balances ();
 
 		return TRUE;
     }
