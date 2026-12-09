@@ -634,10 +634,18 @@ static gboolean gsb_file_save_file (gint origine)
         result = gsb_file_dialog_save (filename, origine);
         if (result == GTK_RESPONSE_NO)
 		{
+            if (-1 == origine)
+                /* button "Close without saving" => cancel modified state */
+                gsb_file_set_modified (FALSE);
+
+            /* if origine == 0 the dialog has only 2 buttons "Cancel" / "Save"
+             * The "Cancel" button also returns GTK_RESPONSE_NO */
+
             return (TRUE);
 		}
 		else if (result != GTK_RESPONSE_OK)
 		{
+            /* Cancel => do nothing */
             return (FALSE);
 		}
     }
