@@ -968,7 +968,7 @@ static void widget_search_transaction_init_combo_other_account (WidgetSearchTran
 						1, 0,
 						2, FALSE,
 						-1);
-	list_tmp = list_tmp->next;
+
 	while (list_tmp)
 	{
 		gint account_number;
