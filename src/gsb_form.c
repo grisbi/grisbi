@@ -2256,16 +2256,6 @@ gboolean gsb_form_entry_lose_focus (GtkWidget *entry,
     transaction_number = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (gsb_form_get_form_widget ()),
 															 "transaction_number_in_form"));
 
-	/* sometimes the combofix popus stays showed, so remove here */
-    if (element_number == TRANSACTION_FORM_PARTY
-     || element_number == TRANSACTION_FORM_CATEGORY
-     || element_number == TRANSACTION_FORM_BUDGET)
-    {
-        widget = gsb_form_widget_get_widget (element_number);
-		if (GTK_IS_COMBOFIX (widget))
-        	gtk_combofix_hide_popup (GTK_COMBOFIX (widget));
-    }
-
     /* string will be filled only if the field is empty */
     string = NULL;
     switch (element_number)

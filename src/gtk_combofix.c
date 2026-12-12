@@ -946,28 +946,6 @@ static gboolean gtk_combofix_button_press (GtkWidget *popup,
 }
 
 /**
- * called when the entry receive a focus out event
- * hide the popup and check the content of the entry if force is set
- *
- * \param entry
- * \param ev
- * \param combofix
- *
- * \return FALSE
- **/
-static gboolean gtk_combofix_focus_out (GtkWidget *entry,
-										GdkEvent *ev,
-										GtkComboFix *combofix)
-{
-	gtk_combofix_hide_popup (combofix);
-
-    /* fix bug 2208 */
-    //~ gtk_editable_select_region (GTK_EDITABLE (entry), 0, 0);
-
-    return (FALSE);
-}
-
-/**
  * called when the entry receive a focus in event
  *
  *
@@ -1335,6 +1313,7 @@ static gboolean gtk_combofix_key_press_event (GtkWidget *entry,
 					 a_conf->completion_minimum_key_length)
 			{
 				gtk_combofix_completion_choose_first_item (entry);
+				gtk_combofix_hide_popup (combofix);
 			}
 			/* le traitement de ENTER est fait dans le formulaire */
 			return FALSE;
@@ -1704,10 +1683,6 @@ static void gtk_combofix_create_entry (GtkComboFix *combofix)
     g_signal_connect_after (G_OBJECT (priv->entry),
                         	"focus-in-event",
                         	G_CALLBACK (gtk_combofix_focus_in),
-                        	combofix);
-    g_signal_connect_after (G_OBJECT (priv->entry),
-                        	"focus-out-event",
-                        	G_CALLBACK (gtk_combofix_focus_out),
                         	combofix);
 
  	/* set completion signal */
