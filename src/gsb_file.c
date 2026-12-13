@@ -421,7 +421,7 @@ static gint gsb_file_dialog_save (const gchar *filename,
 			gtk_dialog_add_action_widget (GTK_DIALOG (dialog), button_close, GTK_RESPONSE_NO);
 
 			button_cancel = gtk_button_new_with_label (_("Cancel"));
-			gtk_dialog_add_action_widget (GTK_DIALOG (dialog), button_cancel, GTK_RESPONSE_REJECT);
+			gtk_dialog_add_action_widget (GTK_DIALOG (dialog), button_cancel, GTK_RESPONSE_CANCEL);
 
 			button_save = gtk_button_new_with_label (_("Save"));
 			gtk_widget_set_can_default(button_save, TRUE);
@@ -453,7 +453,7 @@ static gint gsb_file_dialog_save (const gchar *filename,
 									(basename ? basename : _("unnamed")));
 
 			button_cancel = gtk_button_new_with_label (_("Cancel"));
-			gtk_dialog_add_action_widget (GTK_DIALOG (dialog), button_cancel, GTK_RESPONSE_NO);
+			gtk_dialog_add_action_widget (GTK_DIALOG (dialog), button_cancel, GTK_RESPONSE_CANCEL);
 
 			button_save = gtk_button_new_with_label (_("Save"));
 			gtk_widget_set_can_default(button_save, TRUE);
@@ -634,16 +634,12 @@ static gboolean gsb_file_save_file (gint origine)
         result = gsb_file_dialog_save (filename, origine);
         if (result == GTK_RESPONSE_NO)
 		{
-            if (-1 == origine)
-                /* button "Close without saving" => cancel modified state */
-                gsb_file_set_modified (FALSE);
-
-            /* if origine == 0 the dialog has only 2 buttons "Cancel" / "Save"
-             * The "Cancel" button also returns GTK_RESPONSE_NO */
+            /* button "Close without saving" => cancel modified state */
+            gsb_file_set_modified (FALSE);
 
             return (TRUE);
 		}
-		else if (result != GTK_RESPONSE_OK)
+		else if (result == GTK_RESPONSE_CANCEL)
 		{
             /* Cancel => do nothing */
             return (FALSE);
