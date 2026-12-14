@@ -475,6 +475,9 @@ static gint gsb_file_dialog_save (const gchar *filename,
 
 
     result = gtk_dialog_run (GTK_DIALOG (dialog));
+    if (GTK_RESPONSE_DELETE_EVENT == result)
+        result = GTK_RESPONSE_CANCEL;
+
     gtk_widget_destroy (dialog);
 
     return result;
