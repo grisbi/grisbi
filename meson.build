@@ -6,7 +6,7 @@
 # meson setup --reconfigure --wipe
 
 project('grisbi', 'c',
-  version : '3.92.1')
+  version : '3.92.2')
 
 # for config.h
 conf_data = configuration_data({
