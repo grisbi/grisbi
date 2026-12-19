@@ -68,6 +68,7 @@ void 		gsb_transactions_list_set_element_tab_affichage_ope			(gint element_numbe
 gboolean	gsb_transactions_list_set_largeur_col						(void);
 gboolean	gsb_transactions_list_set_row_align							(gfloat row_align);
 void		gsb_transactions_list_set_titles_tips_col_list_ope			(void);
+void		gsb_transactions_list_set_sensitive_reconcile_button		(gboolean visible);
 void		gsb_transactions_list_set_visible_archived_button			(gboolean visible);
 void		gsb_transactions_list_set_visible_rows_number				(gint rows_number);
 void		gsb_transactions_list_show_archives_lines					(gboolean show_l);

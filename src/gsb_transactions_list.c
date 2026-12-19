@@ -2820,6 +2820,7 @@ static GtkWidget *gsb_transactions_list_new_toolbar (void)
 					  G_CALLBACK (widget_reconcile_run_reconciliation),
 					  NULL);
     gtk_toolbar_insert (GTK_TOOLBAR (toolbar), item, -1);
+    g_object_set_data (G_OBJECT (toolbar), "reconcile_button", item);
 
     /* print button */
     item = utils_buttons_tool_button_new_from_image_label ("gtk-print-24.png", _("Print"));
@@ -4826,6 +4827,22 @@ gboolean gsb_transactions_list_change_aspect_liste (gint demande)
 
     gsb_file_set_modified (TRUE);
     return (TRUE);
+}
+
+/**
+ * Rend actif ou non le bouton utilisé pour lancer un rapprochement
+ *
+ * \param
+ *
+ * \return
+ **/
+void gsb_transactions_list_set_sensitive_reconcile_button (gboolean visible)
+{
+	GtkWidget *button;
+
+	button = g_object_get_data (G_OBJECT (transaction_toolbar), "reconcile_button");
+
+	gtk_widget_set_sensitive (button, visible);
 }
 
 /**
