@@ -2192,7 +2192,7 @@ void update_transaction_in_tree (MetatreeInterface *iface,
 	 * for this division hasn't been shown yet, so no need to fill it;
 	 * or that it is a new transaction, so we need to append it to
 	 * subdivision row. */
-	if (! transaction_iter)
+	else
 	{
 	gchar *text;
 
