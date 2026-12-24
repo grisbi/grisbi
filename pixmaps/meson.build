@@ -297,6 +297,7 @@ install_data([
   'flags/VUV.png',
   'flags/WST.png',
   'flags/XBT.png',
+  'flags/XNO.png',
   'flags/XPF.png',
   'flags/YER.png',
   'flags/YUM.png',
