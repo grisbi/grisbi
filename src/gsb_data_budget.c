@@ -653,10 +653,10 @@ gint gsb_data_budget_get_number_by_name ( const gchar *name,
     gint budget_number = 0;
 
     if (!name)
-	return FALSE;
+	return 0;
 
     if (!strlen (name))
-	return FALSE;
+	return 0;
 
     list_tmp = g_slist_find_custom ( budget_list,
 				     name,
@@ -702,12 +702,12 @@ gint gsb_data_budget_get_sub_budget_number_by_name ( gint budget_number,
     gint sub_budget_number = 0;
 
     if (!name || !strlen (name))
-	return FALSE;
+	return 0;
 
     budget = gsb_data_budget_get_structure ( budget_number );
 
     if (!budget)
-	return FALSE;
+	return 0;
 
     list_tmp = g_slist_find_custom ( budget -> sub_budget_list,
 				     name,
