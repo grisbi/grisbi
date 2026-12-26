@@ -2003,14 +2003,7 @@ GtkWidget *gtk_combofix_get_entry (GtkComboFix *combofix)
  **/
 const gchar *gtk_combofix_get_text (GtkComboFix *combofix)
 {
-    GtkComboFixPrivate *priv;
-
-    priv = gtk_combofix_get_instance_private (combofix);
-
-    g_return_val_if_fail (combofix , NULL);
-    g_return_val_if_fail (GTK_IS_COMBOFIX (combofix), NULL);
-
-    return (gtk_entry_get_text (GTK_ENTRY (priv->entry)));
+    return (gtk_entry_get_text (GTK_ENTRY (gtk_combofix_get_entry(combofix))));
 }
 
 /**
