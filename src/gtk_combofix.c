@@ -1028,7 +1028,10 @@ static gboolean gtk_combofix_choose_selection (GtkComboFix *combofix)
 						-1);
 
     if (string && strlen (string))
+    {
+        gsb_form_widget_set_empty (priv->entry, FALSE);
         gtk_combofix_set_text (combofix, string);
+    }
 
     return TRUE;
 }
