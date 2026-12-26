@@ -1556,6 +1556,8 @@ void gsb_data_budget_set_budget_from_string ( gint transaction_number,
                                 gsb_data_budget_get_sub_budget_number_by_name ( budget_number,
                                                         g_strstrip (tab_char[1]),
                                                         !w_etat->combofix_force_category));
+        else
+            gsb_data_transaction_set_sub_budgetary_number ( transaction_number, 0);
     }
     else
     {
