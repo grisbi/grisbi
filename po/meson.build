@@ -15,7 +15,7 @@ i18n.gettext(meson.project_name(),
 i18n.merge_file(
   type : 'desktop',
   input : '../share/grisbi.desktop.in',
-  output : 'org.grisbi.Grisbi.desktop',
+  output : 'grisbi.desktop',
   po_dir : '',
   install : true,
   install_dir : join_paths (get_option ('datadir'), 'applications'),
