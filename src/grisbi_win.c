@@ -425,7 +425,7 @@ static gboolean grisbi_win_fill_general_notebook (GrisbiWin *win)
 	 * the bet pages and transactions page */
 	priv->account_page = gtk_notebook_new ();
 	gtk_notebook_set_show_border (GTK_NOTEBOOK(priv->account_page), TRUE);
-	gtk_widget_show (priv->account_page);
+	gtk_widget_set_visible (priv->account_page, TRUE);
 
 	gtk_notebook_append_page (GTK_NOTEBOOK (priv->notebook_general),
 							  priv->account_page,
@@ -543,9 +543,9 @@ static GtkWidget *grisbi_win_create_general_notebook (GrisbiWin *win)
 	gtk_widget_hide (priv->form_general);
 
 	/* show widgets */
-	gtk_widget_show (sw_general);
-	gtk_widget_show (grid);
-	gtk_widget_show (priv->notebook_general);
+	gtk_widget_set_visible (sw_general, TRUE);
+	gtk_widget_set_visible (grid, TRUE);
+	gtk_widget_set_visible (priv->notebook_general, TRUE);
 
 	return sw_general;
 }
@@ -567,7 +567,7 @@ static void grisbi_win_init_general_widgets (GrisbiWin *win)
 
 	/* création de vbox_general */
 	priv->vbox_general = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
-	gtk_widget_show (priv->vbox_general);
+	gtk_widget_set_visible (priv->vbox_general, TRUE);
 }
 
 /**
@@ -635,8 +635,8 @@ static void grisbi_win_create_general_widgets (GrisbiWin *win)
 	}
 
 	/* show the widgets */
-	gtk_widget_show (priv->hpaned_general);
-	gtk_widget_show (priv->vbox_general);
+	gtk_widget_set_visible (priv->hpaned_general, TRUE);
+	gtk_widget_set_visible (priv->vbox_general, TRUE);
 }
 
 /* NO_FILE_PAGE */
@@ -746,7 +746,7 @@ static void grisbi_win_no_file_page_new (GrisbiWin *win)
 	gtk_actionable_set_action_name (GTK_ACTIONABLE (priv->bouton_nouveau), "win.new-acc-file");
 	g_object_set_data_full (G_OBJECT (priv->bouton_nouveau), "button_fixed", g_strdup ("button_fixed"), g_free);
 	gtk_grid_attach (GTK_GRID (priv->no_file_grid), priv->bouton_nouveau, 0,0,1,1);
-	gtk_widget_show (priv->bouton_nouveau);
+	gtk_widget_set_visible (priv->bouton_nouveau, TRUE);
 
 	/* set bouton ouvrir */
 	priv->bouton_ouvrir = utils_buttons_button_new_from_image ("gtk-open-24.png");
@@ -759,7 +759,7 @@ static void grisbi_win_no_file_page_new (GrisbiWin *win)
 	gtk_actionable_set_action_name (GTK_ACTIONABLE (priv->bouton_ouvrir), "win.open-file");
 	g_object_set_data_full (G_OBJECT (priv->bouton_ouvrir), "button_fixed", g_strdup ("button_fixed"), g_free);
 	gtk_grid_attach (GTK_GRID (priv->no_file_grid), priv->bouton_ouvrir, 1,0,1,1);
-	gtk_widget_show (priv->bouton_ouvrir);
+	gtk_widget_set_visible (priv->bouton_ouvrir, TRUE);
 
 	/* set the button "import" */
 	priv->bouton_importer = utils_buttons_button_new_from_image ("gsb-convert-24.png");
@@ -772,7 +772,7 @@ static void grisbi_win_no_file_page_new (GrisbiWin *win)
 	gtk_actionable_set_action_name (GTK_ACTIONABLE (priv->bouton_importer), "win.import-file");
 	g_object_set_data_full (G_OBJECT (priv->bouton_importer), "button_fixed", g_strdup ("button_fixed"), g_free);
 	gtk_grid_attach (GTK_GRID (priv->no_file_grid), priv->bouton_importer, 2,0,1,1);
-	gtk_widget_show (priv->bouton_importer);
+	gtk_widget_set_visible (priv->bouton_importer, TRUE);
 
 	/* set the recent files buttons */
 	recent_files_array = grisbi_app_get_recent_files_array ();
@@ -799,7 +799,7 @@ static void grisbi_win_no_file_page_new (GrisbiWin *win)
 			gtk_widget_set_valign (bouton, GTK_ALIGN_CENTER);
 
 			gtk_grid_attach (GTK_GRID (priv->no_file_grid), bouton, col,row,1,1);
-			gtk_widget_show (bouton);
+			gtk_widget_set_visible (bouton, TRUE);
 
 			/* set action */
 			target_value = g_strdup_printf ("%d", i+1);
@@ -1807,7 +1807,7 @@ void grisbi_win_no_file_page_update (GrisbiWin *win)
 		gtk_widget_set_valign (bouton, GTK_ALIGN_CENTER);
 
 		gtk_grid_attach (GTK_GRID (priv->no_file_grid), bouton, col,row,1,1);
-		gtk_widget_show (bouton);
+		gtk_widget_set_visible (bouton, TRUE);
 
 		/* set action */
 		target_value = g_strdup_printf ("%d", i+1);
@@ -2026,7 +2026,7 @@ void grisbi_win_new_file_gui (void)
 	sw_transaction_list = gsb_transactions_list_make_gui_list ();
 	vbox_transactions_list = grisbi_win_get_vbox_transactions_list (win);
 	gtk_box_prepend (GTK_BOX (vbox_transactions_list), sw_transaction_list);
-	gtk_widget_show (sw_transaction_list);
+	gtk_widget_set_visible (sw_transaction_list, TRUE);
 
 	/* Display accounts in menus */
 	grisbi_win_menu_move_to_acc_delete ();
@@ -2034,7 +2034,7 @@ void grisbi_win_new_file_gui (void)
 
 	gtk_notebook_set_current_page (GTK_NOTEBOOK(priv->notebook_general), GSB_HOME_PAGE);
 
-	gtk_widget_show (priv->notebook_general);
+	gtk_widget_set_visible (priv->notebook_general, TRUE);
 }
 
 /* FORM_GENERAL */
@@ -2088,7 +2088,7 @@ void grisbi_win_form_expander_show_frame (void)
 	win = grisbi_app_get_active_window (NULL);
 	priv = grisbi_win_get_instance_private (GRISBI_WIN (win));
 
-	gtk_widget_show (priv->form_frame);
+	gtk_widget_set_visible (priv->form_frame, TRUE);
 }
 
 /**
@@ -2154,11 +2154,11 @@ gboolean grisbi_win_set_form_expander_visible (gboolean visible,
 
 	if (visible)
 	{
-		gtk_widget_show (priv->form_expander);
-		gtk_widget_show (priv->form_frame);
+		gtk_widget_set_visible (priv->form_expander, TRUE);
+		gtk_widget_set_visible (priv->form_frame, TRUE);
 
 		if (transactions_list)
-			gtk_widget_show (priv->form_label_last_statement);
+			gtk_widget_set_visible (priv->form_label_last_statement, TRUE);
 		else
 			gtk_widget_hide (priv->form_label_last_statement);
 	}
@@ -2328,7 +2328,7 @@ void grisbi_win_status_bar_init (GrisbiWin *win)
 	if (a_conf->low_definition_screen)
 		gtk_widget_hide (priv->statusbar);
 	else
-		gtk_widget_show (priv->statusbar);
+		gtk_widget_set_visible (priv->statusbar, TRUE);
 }
 
 
