@@ -149,7 +149,7 @@ static void gsb_main_page_affiche_ligne_solde_partiel (GtkWidget *table,
 	utils_labels_set_alignment (GTK_LABEL (label), MISC_LEFT, MISC_VERT_CENTER);
 	gtk_size_group_add_widget (GTK_SIZE_GROUP (size_group_accueil), label);
 	gtk_grid_attach (GTK_GRID (table), label, 0, i, 1, 1);
-	gtk_widget_show (label);
+	gtk_widget_set_visible (label, TRUE);
 
 	/* Deuxième colonne : elle contient le solde pointé du solde partiel */
 	tmp_str = gsb_data_partial_balance_get_marked_balance (partial_number);
@@ -158,7 +158,7 @@ static void gsb_main_page_affiche_ligne_solde_partiel (GtkWidget *table,
 	g_free (tmp_str);
 	utils_labels_set_alignment (GTK_LABEL (label), MISC_RIGHT, MISC_VERT_CENTER);
 	gtk_grid_attach (GTK_GRID (table), label, 1, i, 1, 1);
-	gtk_widget_show (label);
+	gtk_widget_set_visible (label, TRUE);
 
 	/* Troisième colonne : elle contient le solde courant du solde partiel */
 	tmp_str = gsb_data_partial_balance_get_current_balance (partial_number);
@@ -167,7 +167,7 @@ static void gsb_main_page_affiche_ligne_solde_partiel (GtkWidget *table,
 	g_free (tmp_str);
 	utils_labels_set_alignment (GTK_LABEL (label), MISC_RIGHT, MISC_VERT_CENTER);
 	gtk_grid_attach (GTK_GRID (table), label, 2, i, 1, 1);
-	gtk_widget_show (label);
+	gtk_widget_set_visible (label, TRUE);
 }
 
 /**
@@ -187,7 +187,7 @@ static void gsb_main_page_affiche_ligne_vide (GtkWidget *table,
 	gtk_size_group_add_widget (GTK_SIZE_GROUP (size_group_accueil), label);
 	utils_labels_set_alignment (GTK_LABEL (label), MISC_RIGHT, MISC_VERT_CENTER);
 	gtk_grid_attach (GTK_GRID (table), label, 0, i, 1, 1);
-	gtk_widget_show (label);
+	gtk_widget_set_visible (label, TRUE);
 }
 
 /**
@@ -241,13 +241,13 @@ static void gsb_main_page_account_get_ligne_somme (GtkWidget *table,
 	separator = gtk_separator_new (GTK_ORIENTATION_HORIZONTAL);
 	gtk_widget_set_halign (separator, GTK_ALIGN_END);
 	gtk_widget_set_size_request (separator, LIGNE_SOMME_SIZE, -1);
-	gtk_widget_show (separator);
+	gtk_widget_set_visible (separator, TRUE);
 	gtk_grid_attach (GTK_GRID (table), separator, 1, i, 1, 1);
 
 	separator = gtk_separator_new (GTK_ORIENTATION_HORIZONTAL);
 	gtk_widget_set_halign (separator, GTK_ALIGN_END);
 	gtk_widget_set_size_request (separator, LIGNE_SOMME_SIZE, -1);
-	gtk_widget_show (separator);
+	gtk_widget_set_visible (separator, TRUE);
 	gtk_grid_attach (GTK_GRID (table), separator, 2, i, 1, 1);
 }
 
@@ -387,9 +387,9 @@ static void gsb_main_page_affiche_ligne_du_compte (GtkWidget *pTable,
 							  G_CALLBACK (gsb_main_page_click_on_account),
 							  GINT_TO_POINTER (account_number));
 	gtk_grid_attach (GTK_GRID (pTable), pEventBox, 0, i, 1, 1);
-	gtk_widget_show (pEventBox);
+	gtk_widget_set_visible (pEventBox, TRUE);
 	gtk_container_add (GTK_CONTAINER (pEventBox), pLabel);
-	gtk_widget_show (pLabel);
+	gtk_widget_set_visible (pLabel, TRUE);
 
 	/* Deuxième colonne : elle contient le solde pointé du compte */
 	tmp_str = utils_real_get_string_with_currency (marked_balance, currency, TRUE);
@@ -433,9 +433,9 @@ static void gsb_main_page_affiche_ligne_du_compte (GtkWidget *pTable,
 							  G_CALLBACK (gsb_main_page_click_on_account),
 							  GINT_TO_POINTER (account_number));
 	gtk_grid_attach (GTK_GRID (pTable), pEventBox, 1, i, 1, 1);
-	gtk_widget_show (pEventBox);
+	gtk_widget_set_visible (pEventBox, TRUE);
 	gtk_container_add (GTK_CONTAINER (pEventBox), pLabel);
-	gtk_widget_show (pLabel);
+	gtk_widget_set_visible (pLabel, TRUE);
 
 	/* Troisième colonne : elle contient le solde courant du compte */
 	if (current_balance.mantissa == G_MININT64)
@@ -482,9 +482,9 @@ static void gsb_main_page_affiche_ligne_du_compte (GtkWidget *pTable,
 							  G_CALLBACK (gsb_main_page_click_on_account),
 							  GINT_TO_POINTER (account_number));
 	gtk_grid_attach (GTK_GRID (pTable), pEventBox, 2, i, 1, 1);
-	gtk_widget_show (pEventBox);
+	gtk_widget_set_visible (pEventBox, TRUE);
 	gtk_container_add (GTK_CONTAINER (pEventBox), pLabel);
-	gtk_widget_show (pLabel);
+	gtk_widget_set_visible (pLabel, TRUE);
 }
 
 /**
@@ -545,15 +545,15 @@ static gint affiche_soldes_partiels (GtkWidget *table,
 				utils_labels_set_alignment (GTK_LABEL (label), MISC_LEFT, MISC_VERT_CENTER);
 				gtk_size_group_add_widget (GTK_SIZE_GROUP (size_group_accueil), label);
 				gtk_grid_attach (GTK_GRID (table), label, 0, i, 1, 1);
-				gtk_widget_show (label);
+				gtk_widget_set_visible (label, TRUE);
 				label = gtk_label_new (_("Reconciled balance"));
 				utils_labels_set_alignment (GTK_LABEL (label), MISC_RIGHT, MISC_VERT_CENTER);
 				gtk_grid_attach (GTK_GRID (table), label, 1, i, 1, 1);
-				gtk_widget_show (label);
+				gtk_widget_set_visible (label, TRUE);
 				label = gtk_label_new (_("Current balance"));
 				utils_labels_set_alignment (GTK_LABEL (label), MISC_RIGHT, MISC_VERT_CENTER);
 				gtk_grid_attach (GTK_GRID (table), label, 2, i, 1, 1);
-				gtk_widget_show (label);
+				gtk_widget_set_visible (label, TRUE);
 				i ++;
 				nbre_lignes ++;
 				concerne = TRUE;
@@ -610,7 +610,7 @@ static void affiche_solde_des_comptes (GtkWidget *table,
 	utils_labels_set_alignment (GTK_LABEL (label), MISC_LEFT, MISC_VERT_CENTER);
 	gtk_size_group_add_widget (GTK_SIZE_GROUP (size_group_accueil), label);
 	gtk_grid_attach (GTK_GRID (table), label, 0, i, 1, 1);
-	gtk_widget_show (label);
+	gtk_widget_set_visible (label, TRUE);
 
 	/* Deuxième colonne : elle contient le solde total pointé des comptes */
 	tmp_str = utils_real_get_string_with_currency (solde_global_pointe, currency_number, TRUE);
@@ -618,7 +618,7 @@ static void affiche_solde_des_comptes (GtkWidget *table,
 	g_free (tmp_str);
 	utils_labels_set_alignment (GTK_LABEL (label), MISC_RIGHT, MISC_VERT_CENTER);
 	gtk_grid_attach (GTK_GRID (table), label, 1, i, 1, 1);
-	gtk_widget_show (label);
+	gtk_widget_set_visible (label, TRUE);
 
 	/* Troisième colonne : elle contient le solde total courant des comptes */
 	tmp_str = utils_real_get_string_with_currency (solde_global_courant, currency_number, TRUE);
@@ -626,7 +626,7 @@ static void affiche_solde_des_comptes (GtkWidget *table,
 	g_free (tmp_str);
 	utils_labels_set_alignment (GTK_LABEL (label), MISC_RIGHT, MISC_VERT_CENTER);
 	gtk_grid_attach (GTK_GRID (table), label, 2, i, 1, 1);
-	gtk_widget_show (label);
+	gtk_widget_set_visible (label, TRUE);
 }
 
 /**
@@ -913,18 +913,18 @@ static GtkWidget *gsb_main_page_get_table_for_accounts (void)
 	gtk_widget_set_hexpand (label, TRUE);
 	gtk_grid_attach (GTK_GRID (table), label, 0, 0, 1, 1);
 
-	gtk_widget_show (label);
+	gtk_widget_set_visible (label, TRUE);
 	label = gtk_label_new (_("Reconciled balance"));
 	gtk_widget_set_hexpand (label, TRUE);
 	utils_labels_set_alignment (GTK_LABEL (label), MISC_RIGHT, MISC_VERT_CENTER);
 	gtk_grid_attach (GTK_GRID (table), label, 1, 0, 1, 1);
-	gtk_widget_show (label);
+	gtk_widget_set_visible (label, TRUE);
 
 	label = gtk_label_new (_("Current balance"));
 	utils_labels_set_alignment (GTK_LABEL (label), MISC_RIGHT, MISC_VERT_CENTER);
 	gtk_widget_set_hexpand (label, TRUE);
 	gtk_grid_attach (GTK_GRID (table), label, 2, 0, 1, 1);
-	gtk_widget_show (label);
+	gtk_widget_set_visible (label, TRUE);
 
 	return table;
 }
@@ -1355,7 +1355,7 @@ static void update_liste_echeances_manuelles_accueil (gboolean force)
 		/* on y place la liste des échéances */
 		vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, MARGIN_BOX);
 		gtk_container_add (GTK_CONTAINER(frame_etat_echeances_manuelles_accueil), vbox);
-		gtk_widget_show (vbox);
+		gtk_widget_set_visible (vbox, TRUE);
 
 		/* on met une ligne vide pour faire joli */
 		label = gtk_label_new (NULL);
@@ -1386,7 +1386,7 @@ static void update_liste_echeances_manuelles_accueil (gboolean force)
 			hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, MARGIN_BOX);
 			gtk_box_set_homogeneous (GTK_BOX (hbox), TRUE);
 			gtk_box_prepend (GTK_BOX (vbox), hbox);
-			gtk_widget_show (hbox);
+			gtk_widget_set_visible (hbox, TRUE);
 
 			/* bouton à gauche */
 			event_box = gtk_event_box_new ();
@@ -1407,7 +1407,7 @@ static void update_liste_echeances_manuelles_accueil (gboolean force)
 							  G_CALLBACK (saisie_echeance_accueil),
 							  GINT_TO_POINTER (scheduled_number));
 			gtk_box_prepend (GTK_BOX (hbox), event_box);
-			gtk_widget_show (event_box);
+			gtk_widget_set_visible (event_box, TRUE);
 
 			date = gsb_format_gdate (gsb_data_scheduled_get_date (scheduled_number));
 			tmp_str = g_strconcat (date,
@@ -1421,7 +1421,7 @@ static void update_liste_echeances_manuelles_accueil (gboolean force)
 
 			utils_labels_set_alignment (GTK_LABEL (label), MISC_LEFT, MISC_VERT_CENTER);
 			gtk_container_add (GTK_CONTAINER (event_box), label);
-			gtk_widget_show (label);
+			gtk_widget_set_visible (label, TRUE);
 
 			/* label à droite */
 			if (gsb_data_scheduled_get_amount (scheduled_number).mantissa >= 0)
@@ -1453,7 +1453,7 @@ static void update_liste_echeances_manuelles_accueil (gboolean force)
 
 			utils_labels_set_alignment (GTK_LABEL (label), MISC_RIGHT, MISC_VERT_CENTER);
 			gtk_box_prepend (GTK_BOX (hbox), label);
-			gtk_widget_show (label);
+			gtk_widget_set_visible (label, TRUE);
 
 			pointeur_liste = pointeur_liste -> next;
 		}
@@ -1501,7 +1501,7 @@ static void update_liste_echeances_auto_accueil (gboolean force)
 		/* on y place la liste des échéances */
 		vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, MARGIN_BOX);
 		gtk_container_add (GTK_CONTAINER (frame_etat_echeances_auto_accueil), vbox);
-		gtk_widget_show (vbox);
+		gtk_widget_set_visible (vbox, TRUE);
 
 		pointeur_liste = g_slist_sort_with_data (scheduled_transactions_taken,
 												 (GCompareDataFunc) classement_gslist_echeance_par_date,
@@ -1524,7 +1524,7 @@ static void update_liste_echeances_auto_accueil (gboolean force)
 			hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, MARGIN_BOX);
 			gtk_box_set_homogeneous (GTK_BOX (hbox), TRUE);
 			gtk_box_prepend (GTK_BOX (vbox), hbox);
-			gtk_widget_show (hbox);
+			gtk_widget_set_visible (hbox, TRUE);
 
 			event_box = gtk_event_box_new ();
 			gtk_widget_set_name (event_box, "accueil_nom_compte");
@@ -1543,7 +1543,7 @@ static void update_liste_echeances_auto_accueil (gboolean force)
 									  "button-press-event",
 									  G_CALLBACK (gsb_transactions_list_edit_transaction_by_pointer),
 									  GINT_TO_POINTER (transaction_number));
-			gtk_widget_show (event_box);
+			gtk_widget_set_visible (event_box, TRUE);
 
 			/* label à gauche */
 			date = gsb_format_gdate (gsb_data_transaction_get_date (transaction_number));
@@ -1560,7 +1560,7 @@ static void update_liste_echeances_auto_accueil (gboolean force)
 			utils_labels_set_alignment (GTK_LABEL (label), MISC_LEFT, MISC_VERT_CENTER);
 			gtk_box_prepend (GTK_BOX (hbox), event_box);
 			gtk_container_add (GTK_CONTAINER (event_box), label);
-			gtk_widget_show (label);
+			gtk_widget_set_visible (label, TRUE);
 
 			/* label à droite */
 			if (gsb_data_transaction_get_amount (transaction_number).mantissa >= 0)
@@ -1593,7 +1593,7 @@ static void update_liste_echeances_auto_accueil (gboolean force)
 
 			utils_labels_set_alignment (GTK_LABEL (label), MISC_RIGHT, MISC_VERT_CENTER);
 			gtk_box_prepend (GTK_BOX (hbox), label);
-			gtk_widget_show (label);
+			gtk_widget_set_visible (label, TRUE);
 
 			pointeur_liste = pointeur_liste -> next;
 		}
@@ -1664,13 +1664,13 @@ static void update_soldes_minimaux (gboolean force,
 				vbox_1 = gtk_box_new (GTK_ORIENTATION_VERTICAL, MARGIN_BOX);
 				gtk_box_set_homogeneous (GTK_BOX (vbox_1), TRUE);
 				gtk_container_add (GTK_CONTAINER (frame_etat_soldes_minimaux_autorises), vbox_1);
-				gtk_widget_show (vbox_1);
+				gtk_widget_set_visible (vbox_1, TRUE);
 				show_paddingbox (frame_etat_soldes_minimaux_autorises);
 			}
 			label = gtk_label_new (gsb_data_account_get_name (i));
 			gtk_box_prepend (GTK_BOX (vbox_1), label);
 			utils_labels_set_alignment (GTK_LABEL (label), MISC_LEFT, MISC_TOP);
-			gtk_widget_show (label);
+			gtk_widget_set_visible (label, TRUE);
 
 			show_paddingbox (frame_etat_soldes_minimaux_autorises);
 		}
@@ -1685,14 +1685,14 @@ static void update_soldes_minimaux (gboolean force,
 				vbox_2 = gtk_box_new (GTK_ORIENTATION_VERTICAL, MARGIN_BOX);
 				gtk_box_set_homogeneous (GTK_BOX (vbox_2), TRUE);
 				gtk_container_add (GTK_CONTAINER (frame_etat_soldes_minimaux_voulus), vbox_2);
-				gtk_widget_show (vbox_2);
+				gtk_widget_set_visible (vbox_2, TRUE);
 				show_paddingbox (frame_etat_soldes_minimaux_voulus);
 			}
 
 			label = gtk_label_new (gsb_data_account_get_name (i));
 			utils_labels_set_alignment (GTK_LABEL (label), MISC_LEFT, MISC_VERT_CENTER);
 			gtk_box_prepend (GTK_BOX (vbox_2), label);
-			gtk_widget_show (label);
+			gtk_widget_set_visible (label, TRUE);
 
 			show_paddingbox (frame_etat_soldes_minimaux_voulus);
 		}
@@ -1756,7 +1756,7 @@ static void update_fin_comptes_passifs (gboolean force,
 	{
 		vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
 		gtk_container_add (GTK_CONTAINER (frame_etat_fin_compte_passif), vbox);
-		gtk_widget_show (vbox);
+		gtk_widget_set_visible (vbox, TRUE);
 
 		pointeur = liabilities_account;
 		while (pointeur)
@@ -1764,7 +1764,7 @@ static void update_fin_comptes_passifs (gboolean force,
 			label = gtk_label_new (pointeur -> data);
 			gtk_box_prepend (GTK_BOX (vbox), label);
 			utils_labels_set_alignment (GTK_LABEL (label), MISC_LEFT, MISC_VERT_CENTER);
-			gtk_widget_show (label);
+			gtk_widget_set_visible (label, TRUE);
 
 			pointeur = pointeur -> next;
 		}
@@ -1800,7 +1800,7 @@ GtkWidget *creation_onglet_accueil (void)
 	w_run = (GrisbiWinRun *) grisbi_win_get_w_run ();
 
 	vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, MARGIN_BOX);
-	gtk_widget_show (vbox);
+	gtk_widget_set_visible (vbox, TRUE);
 
 	/* on met le titre du fichier */
 	hbox_title = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
@@ -1842,8 +1842,8 @@ GtkWidget *creation_onglet_accueil (void)
 
 	gtk_container_set_border_width (GTK_CONTAINER (base), BOX_BORDER_WIDTH);
 	gtk_container_add (GTK_CONTAINER (base_scroll), base);
-	gtk_widget_show (base_scroll);
-	gtk_widget_show (base);
+	gtk_widget_set_visible (base_scroll, TRUE);
+	gtk_widget_set_visible (base, TRUE);
 
 	/* on crée le size_group pour l'alignement des tableaux */
 	size_group_accueil = gtk_size_group_new (GTK_SIZE_GROUP_HORIZONTAL);
@@ -2159,7 +2159,7 @@ gboolean gsb_main_page_update_finished_scheduled_transactions (gint scheduled_nu
 	/* append in the page the finished scheduled transaction */
 	hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
 	gtk_box_set_homogeneous (GTK_BOX (hbox), TRUE);
-	gtk_widget_show (hbox);
+	gtk_widget_set_visible (hbox, TRUE);
 
 	/* label à gauche */
 	date = gsb_format_gdate (gsb_data_scheduled_get_date (scheduled_number));
@@ -2176,7 +2176,7 @@ gboolean gsb_main_page_update_finished_scheduled_transactions (gint scheduled_nu
 
 	utils_labels_set_alignment (GTK_LABEL (label), MISC_LEFT, MISC_VERT_CENTER);
 	gtk_box_prepend (GTK_BOX (hbox), label);
-	gtk_widget_show (label);
+	gtk_widget_set_visible (label, TRUE);
 
 	/* label à droite */
 	amount = gsb_data_scheduled_get_amount (scheduled_number);
@@ -2200,10 +2200,10 @@ gboolean gsb_main_page_update_finished_scheduled_transactions (gint scheduled_nu
 
 	utils_labels_set_alignment (GTK_LABEL (label), MISC_RIGHT, MISC_VERT_CENTER);
 	gtk_box_pack_end (GTK_BOX (hbox), label, FALSE, TRUE, 0);
-	gtk_widget_show (label);
+	gtk_widget_set_visible (label, TRUE);
 
 	gtk_box_prepend (GTK_BOX (main_page_finished_scheduled_transactions_part), hbox);
-	gtk_widget_show (label);
+	gtk_widget_set_visible (label, TRUE);
 
 	show_paddingbox (main_page_finished_scheduled_transactions_part);
 
@@ -2262,7 +2262,7 @@ gboolean gsb_main_page_set_logo_accueil (GtkWidget *logo)
 		logo_accueil = logo;
 		gtk_box_prepend (GTK_BOX (hbox_title), logo_accueil);
 		gtk_widget_set_size_request (hbox_title, -1, -1);
-		gtk_widget_show (logo_accueil);
+		gtk_widget_set_visible (logo_accueil, TRUE);
 	}
 	else
 	{
