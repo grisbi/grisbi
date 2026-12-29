@@ -1955,11 +1955,11 @@ static gboolean gsb_transactions_list_title_column_button_press (GtkWidget *butt
 						/* sort by line */
 						menu_item = gtk_menu_item_new_with_label (_("Sort list by: "));
 						gtk_menu_shell_append (GTK_MENU_SHELL (menu), menu_item);
-						gtk_widget_show (menu_item);
+						gtk_widget_set_visible (menu_item, TRUE);
 
 						menu_item = gtk_separator_menu_item_new ();
 						gtk_menu_shell_append (GTK_MENU_SHELL (menu), menu_item);
-						gtk_widget_show (menu_item);
+						gtk_widget_set_visible (menu_item, TRUE);
 					}
 
 					if (i && GTK_IS_RADIO_MENU_ITEM (menu_item))
@@ -1982,7 +1982,7 @@ static gboolean gsb_transactions_list_title_column_button_press (GtkWidget *butt
 									  no_column);
 
 					gtk_menu_shell_append (GTK_MENU_SHELL (menu), menu_item);
-					gtk_widget_show (menu_item);
+					gtk_widget_set_visible (menu_item, TRUE);
 				}
 			}
 		}
@@ -1993,7 +1993,7 @@ static gboolean gsb_transactions_list_title_column_button_press (GtkWidget *butt
 
 			menu_item = gtk_separator_menu_item_new ();
 			gtk_menu_shell_append (GTK_MENU_SHELL (menu), menu_item);
-			gtk_widget_show (menu_item);
+			gtk_widget_set_visible (menu_item, TRUE);
 
 			/* alignement */
 			alignment = gtk_tree_view_column_get_alignment (gtk_tree_view_get_column
@@ -2001,11 +2001,11 @@ static gboolean gsb_transactions_list_title_column_button_press (GtkWidget *butt
 															 column_number));
 			menu_item = gtk_menu_item_new_with_label (_("alignment: "));
 			gtk_menu_shell_append (GTK_MENU_SHELL (menu), menu_item);
-			gtk_widget_show (menu_item);
+			gtk_widget_set_visible (menu_item, TRUE);
 
 			menu_item = gtk_separator_menu_item_new ();
 			gtk_menu_shell_append (GTK_MENU_SHELL (menu), menu_item);
-			gtk_widget_show (menu_item);
+			gtk_widget_set_visible (menu_item, TRUE);
 
 			menu_item = gtk_radio_menu_item_new_with_label (NULL, _("LEFT"));
 			gtk_menu_shell_append (GTK_MENU_SHELL (menu), menu_item);
@@ -2018,7 +2018,7 @@ static gboolean gsb_transactions_list_title_column_button_press (GtkWidget *butt
 							  "activate",
 							  G_CALLBACK (gsb_transactions_list_change_alignment),
 							  no_column);
-			gtk_widget_show (menu_item);
+			gtk_widget_set_visible (menu_item, TRUE);
 
 			menu_item = gtk_radio_menu_item_new_with_label_from_widget (GTK_RADIO_MENU_ITEM
 																		(menu_item),
@@ -2033,7 +2033,7 @@ static gboolean gsb_transactions_list_title_column_button_press (GtkWidget *butt
 							  "activate",
 							  G_CALLBACK (gsb_transactions_list_change_alignment),
 							  no_column);
-			gtk_widget_show (menu_item);
+			gtk_widget_set_visible (menu_item, TRUE);
 
 			menu_item = gtk_radio_menu_item_new_with_label_from_widget (GTK_RADIO_MENU_ITEM
 																		(menu_item),
@@ -2048,8 +2048,8 @@ static gboolean gsb_transactions_list_title_column_button_press (GtkWidget *butt
 							  "activate",
 							  G_CALLBACK (gsb_transactions_list_change_alignment),
 							  no_column);
-			gtk_widget_show (menu_item);
-			gtk_widget_show (menu);
+			gtk_widget_set_visible (menu_item, TRUE);
+			gtk_widget_set_visible (menu, TRUE);
 
 			gtk_menu_popup_at_pointer (GTK_MENU (menu), NULL);
 		}
@@ -5347,7 +5347,7 @@ void gsb_transactions_list_show_menu_import_rule (gint account_number)
 
 	show_menu_import_rules = gsb_data_import_rule_account_has_rule (account_number);
 	if (show_menu_import_rules)
-		gtk_widget_show (menu_import_rules);
+		gtk_widget_set_visible (menu_import_rules, TRUE);
     else
         gtk_widget_hide (menu_import_rules);
 }
