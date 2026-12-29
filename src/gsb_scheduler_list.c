@@ -1478,7 +1478,7 @@ static GtkWidget *gsb_scheduler_list_create_tree_view (void)
                        G_CALLBACK (gsb_scheduler_list_key_press),
                        NULL);
 
-    gtk_widget_show (tree_view);
+    gtk_widget_set_visible (tree_view, TRUE);
 
     last_scheduled_number = -1;
 
@@ -2014,7 +2014,7 @@ GtkWidget *gsb_scheduler_list_create_list (void)
     gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (scrolled_window),
 					  GTK_SHADOW_IN);
     gtk_box_prepend (GTK_BOX (vbox), scrolled_window);
-    gtk_widget_show (scrolled_window);
+    gtk_widget_set_visible (scrolled_window, TRUE);
 
     /* we create and set the tree_view in the page */
     tree_view = gsb_scheduler_list_create_tree_view ();
