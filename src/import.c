@@ -2927,19 +2927,19 @@ static gint gsb_import_correct_opes_find_multiples_ope_msg (GtkWidget *parent,
 
 	frame = gtk_frame_new (NULL);
 	gtk_box_prepend (GTK_BOX (dialog_get_content_area (dialog)), frame);
-	gtk_widget_show (frame);
+	gtk_widget_set_visible (frame, TRUE);
 
 	scrolled_window = gtk_scrolled_window_new (FALSE, FALSE);
 	gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (scrolled_window),
 						GTK_POLICY_AUTOMATIC,
 						GTK_POLICY_AUTOMATIC);
 	gtk_container_add (GTK_CONTAINER (frame), scrolled_window);
-	gtk_widget_show (scrolled_window);
+	gtk_widget_set_visible (scrolled_window, TRUE);
 
 	vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, MARGIN_BOX);
 	gtk_container_add (GTK_CONTAINER (scrolled_window), vbox);
 	gtk_container_set_border_width (GTK_CONTAINER (vbox), BOX_BORDER_WIDTH);
-	gtk_widget_show (vbox);
+	gtk_widget_set_visible (vbox, TRUE);
 
 	/* traitement des opérations trouvées qui ont le même montant*/
 	tmp_number = GPOINTER_TO_INT (list_resultats->data);
@@ -2967,13 +2967,13 @@ static gint gsb_import_correct_opes_find_multiples_ope_msg (GtkWidget *parent,
 		button = gtk_button_new_with_label (tmp_str);
 		g_object_set_data (G_OBJECT (button), "dialog", dialog);
 		gtk_box_prepend (GTK_BOX (vbox), button);
-		gtk_widget_show (button);
+		gtk_widget_set_visible (button, TRUE);
 		g_free (tmp_str);
 
 		/* Add a separator */
 		separator = gtk_separator_new (GTK_ORIENTATION_HORIZONTAL);
 		gtk_box_prepend (GTK_BOX (vbox), separator);
-		gtk_widget_show (separator);
+		gtk_widget_set_visible (separator, TRUE);
 
 		/* set signals */
 		g_signal_connect (G_OBJECT (button),
@@ -2984,7 +2984,7 @@ static gint gsb_import_correct_opes_find_multiples_ope_msg (GtkWidget *parent,
 		tmp_list = tmp_list->next;
 	}
 	g_free (tmp_str2);
-	gtk_widget_show (dialog);
+	gtk_widget_set_visible (dialog, TRUE);
 
 	result = gtk_dialog_run (GTK_DIALOG (dialog));
 	gtk_widget_destroy (dialog);
@@ -3200,7 +3200,7 @@ static GtkWidget *gsb_import_correct_opes_import_create_box_doublons (GtkWidget 
 			utils_labels_set_alignment (GTK_LABEL (label), 0.0, 0.0);
 			g_free (tmp_str);
 			gtk_box_prepend (GTK_BOX (vbox), label);
-			gtk_widget_show (label);
+			gtk_widget_set_visible (label, TRUE);
 
 			/* Opération importée */
 			tmp_date = gsb_format_gdate (ope_import->date);
@@ -3219,18 +3219,18 @@ static GtkWidget *gsb_import_correct_opes_import_create_box_doublons (GtkWidget 
 			utils_labels_set_alignment (GTK_LABEL (label), 0.0, 0.0);
 			g_free (tmp_str);
 			gtk_box_prepend (GTK_BOX (vbox), label);
-			gtk_widget_show (label);
+			gtk_widget_set_visible (label, TRUE);
 
 			/* Boite de traitement */
 			hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, MARGIN_BOX);
 			gtk_box_prepend (GTK_BOX (vbox), hbox);
-			gtk_widget_show (hbox);
+			gtk_widget_set_visible (hbox, TRUE);
 
 			/* Ajout du bouton de traitement */
 			button_change = gtk_button_new_with_label (_("Find other transaction"));
 			g_object_set_data (G_OBJECT (button_change), "dialog", parent);
 			gtk_box_prepend (GTK_BOX (hbox), button_change);
-			gtk_widget_show (button_change);
+			gtk_widget_set_visible (button_change, TRUE);
 			g_signal_connect (G_OBJECT (button_change),
 							  "clicked",
 							  G_CALLBACK (gsb_import_correct_opes_import_button_find_clicked),
@@ -4451,7 +4451,7 @@ static void gsb_import_show_orphan_transactions (GSList *orphan_list,
 	label = gtk_label_new (_("Mark transactions you want to add to the list and click the OK button"));
 	utils_labels_set_alignment (GTK_LABEL (label), 0.0, 0.0);
 	gtk_box_prepend (GTK_BOX (dialog_get_content_area (dialog)), label);
-	gtk_widget_show (label);
+	gtk_widget_set_visible (label, TRUE);
 
 	/* on crée le model et on y associe le dialogue */
 	store = gtk_list_store_new (4, G_TYPE_BOOLEAN, G_TYPE_STRING, G_TYPE_STRING, G_TYPE_STRING);
