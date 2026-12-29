@@ -320,12 +320,12 @@ static gboolean bet_form_scheduler_frequency_button_changed (GtkWidget *combo_bo
     }
     else
     {
-        gtk_widget_show (bet_form_scheduler_get_element_widget (SCHEDULED_FORM_LIMIT_DATE));
+        gtk_widget_set_visible (bet_form_scheduler_get_element_widget (SCHEDULED_FORM_LIMIT_DATE), TRUE);
 
         if (!strcmp (selected_item, _("Custom")))
         {
-            gtk_widget_show (bet_form_scheduler_get_element_widget (SCHEDULED_FORM_FREQUENCY_USER_ENTRY));
-            gtk_widget_show (bet_form_scheduler_get_element_widget (SCHEDULED_FORM_FREQUENCY_USER_BUTTON));
+            gtk_widget_set_visible (bet_form_scheduler_get_element_widget (SCHEDULED_FORM_FREQUENCY_USER_ENTRY), TRUE);
+            gtk_widget_set_visible (bet_form_scheduler_get_element_widget (SCHEDULED_FORM_FREQUENCY_USER_BUTTON), TRUE);
         }
         else
         {
@@ -835,7 +835,7 @@ static gboolean bet_form_create_current_form (GtkWidget *dialog,
 
     element_number = TRANSACTION_FORM_DATE;
     widget = gsb_calendar_entry_new (FALSE);
-    gtk_widget_show (widget);
+    gtk_widget_set_visible (widget, TRUE);
     gtk_grid_attach (GTK_GRID (table), widget, column, row, 1, 1);
     element = g_malloc0 (sizeof (FormElement));
     element->element_number = element_number;
@@ -851,7 +851,7 @@ static gboolean bet_form_create_current_form (GtkWidget *dialog,
 											   FALSE,
 											   METATREE_PAYEE);
 	gsb_data_payee_free_name_and_report_list (tmp_list);
-    gtk_widget_show (widget);
+    gtk_widget_set_visible (widget, TRUE);
     gtk_grid_attach (GTK_GRID (table), widget, column, row, 1, 1);
     element = g_malloc0 (sizeof (FormElement));
     element->element_number = element_number;
@@ -867,7 +867,7 @@ static gboolean bet_form_create_current_form (GtkWidget *dialog,
 					  "changed",
 		              G_CALLBACK (gsb_form_widget_amount_entry_changed),
 					  NULL);
-    gtk_widget_show (widget);
+    gtk_widget_set_visible (widget, TRUE);
     gtk_grid_attach (GTK_GRID (table), widget, column, row, 1, 1);
     element = g_malloc0 (sizeof (FormElement));
     element->element_number = element_number;
@@ -883,7 +883,7 @@ static gboolean bet_form_create_current_form (GtkWidget *dialog,
 		              "changed",
 		              G_CALLBACK (gsb_form_widget_amount_entry_changed),
 		              NULL);
-    gtk_widget_show (widget);
+    gtk_widget_set_visible (widget, TRUE);
     gtk_grid_attach (GTK_GRID (table), widget, column, row, 1, 1);
     element = g_malloc0 (sizeof (FormElement));
     element->element_number = element_number;
@@ -896,7 +896,7 @@ static gboolean bet_form_create_current_form (GtkWidget *dialog,
     widget = gsb_fyear_make_combobox (TRUE);
     gtk_widget_set_tooltip_text (GTK_WIDGET (widget),
 					  _("Choose the financial year"));
-    gtk_widget_show (widget);
+    gtk_widget_set_visible (widget, TRUE);
     gtk_grid_attach (GTK_GRID (table), widget, column, row, 1, 1);
     element = g_malloc0 (sizeof (FormElement));
     element->element_number = element_number;
@@ -912,7 +912,7 @@ static gboolean bet_form_create_current_form (GtkWidget *dialog,
 											   w_etat->combofix_mixed_sort,
 											   METATREE_CATEGORY);
 	gsb_data_categorie_free_name_list (tmp_list);
-    gtk_widget_show (widget);
+    gtk_widget_set_visible (widget, TRUE);
     gtk_grid_attach (GTK_GRID (table), widget, column, row, 1, 1);
     element = g_malloc0 (sizeof (FormElement));
     element->element_number = element_number;
@@ -927,7 +927,7 @@ static gboolean bet_form_create_current_form (GtkWidget *dialog,
                         account_number, 0, FALSE);
     gtk_combo_box_set_active (GTK_COMBO_BOX (widget), 0);
     gtk_widget_set_tooltip_text (GTK_WIDGET (widget), _("Choose the method of payment"));
-    gtk_widget_show (widget);
+    gtk_widget_set_visible (widget, TRUE);
     gtk_grid_attach (GTK_GRID (table), widget, column, row, 1, 1);
 
     element = g_malloc0 (sizeof (FormElement));
@@ -945,7 +945,7 @@ static gboolean bet_form_create_current_form (GtkWidget *dialog,
 											   w_etat->combofix_mixed_sort,
 											   METATREE_BUDGET);
 	gsb_data_categorie_free_name_list (tmp_list);
-    gtk_widget_show (widget);
+    gtk_widget_set_visible (widget, TRUE);
     gtk_grid_attach (GTK_GRID (table), widget, column, row, 1, 1);
     element = g_malloc0 (sizeof (FormElement));
     element->element_number = element_number;
@@ -956,7 +956,7 @@ static gboolean bet_form_create_current_form (GtkWidget *dialog,
 
     element_number = TRANSACTION_FORM_NOTES;
 	widget = gtk_entry_new();
-    gtk_widget_show (widget);
+    gtk_widget_set_visible (widget, TRUE);
     gtk_grid_attach (GTK_GRID (table), widget, column, row, 4, 1);
     element = g_malloc0 (sizeof (FormElement));
     element->element_number = element_number;
@@ -1076,7 +1076,7 @@ static gboolean bet_form_create_scheduler_part (GtkWidget *dialog,
             g_object_set_data (G_OBJECT (widget), "form_type", GINT_TO_POINTER (1));
             combo = widget;
 		    tooltip_text = _("Frequency");
-            gtk_widget_show (widget);
+            gtk_widget_set_visible (widget, TRUE);
 		    break;
 
         case SCHEDULED_FORM_LIMIT_DATE:
@@ -1101,7 +1101,7 @@ static gboolean bet_form_create_scheduler_part (GtkWidget *dialog,
                        	  G_CALLBACK (bet_form_key_press_event),
                        	  GINT_TO_POINTER (element_number));
             tooltip_text = _("Final date");
-            gtk_widget_show (widget);
+            gtk_widget_set_visible (widget, TRUE);
             break;
 
 		case SCHEDULED_FORM_FREQUENCY_USER_ENTRY:
@@ -1153,7 +1153,7 @@ static gboolean bet_form_create_scheduler_part (GtkWidget *dialog,
 	}
 
     separator = gtk_separator_new (GTK_ORIENTATION_HORIZONTAL);
-    gtk_widget_show (separator);
+    gtk_widget_set_visible (separator, TRUE);
     gtk_grid_attach (GTK_GRID (table), separator, 0, 1, 4, 1);
 
     gsb_combo_box_set_index (combo, 0);
@@ -1515,7 +1515,7 @@ static GtkWidget *bet_future_create_dialog (gint account_number)
     /* next we fill the bet_form */
     table = gtk_grid_new ();
     gtk_grid_set_column_spacing (GTK_GRID (table), MARGIN_BOX);
-    gtk_widget_show (table);
+    gtk_widget_set_visible (table, TRUE);
     gtk_box_prepend (GTK_BOX (vbox), table);
 
     bet_form_create_scheduler_part (dialog, table);
@@ -1891,7 +1891,7 @@ gboolean bet_future_new_line_dialog (GtkTreeModel *tab_model,
     else
     {
         bet_form_clean (account_number);
-        gtk_widget_show (bet_futur_dialog);
+        gtk_widget_set_visible (bet_futur_dialog, TRUE);
     }
 
     /* init data */
@@ -1977,7 +1977,7 @@ gboolean bet_future_modify_line (gint account_number,
     else
     {
         bet_form_clean (account_number);
-        gtk_widget_show (bet_futur_dialog);
+        gtk_widget_set_visible (bet_futur_dialog, TRUE);
     }
 
      /* init data */
