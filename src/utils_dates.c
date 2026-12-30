@@ -570,7 +570,7 @@ gchar *gsb_format_gdate (const GDate *date)
 	GrisbiWinEtat *w_etat;
 
 	if (!date || !g_date_valid (date))
-		return my_strdup ("");
+		return strdup ("");
 
 	w_etat = (GrisbiWinEtat *) grisbi_win_get_w_etat ();
 	format = w_etat->date_format;
@@ -579,7 +579,7 @@ gchar *gsb_format_gdate (const GDate *date)
 		longueur = g_date_strftime (retour_str, SIZEOF_FORMATTED_STRING_DATE, format, date);
 
     if (longueur == 0)
-        return my_strdup ("");
+        return strdup ("");
     else
         return g_strndup (retour_str, longueur);
 }
