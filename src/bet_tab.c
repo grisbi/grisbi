@@ -1345,7 +1345,7 @@ static void bet_array_list_context_menu (GtkWidget *tree_view,
 
     /* Separator */
     gtk_menu_shell_append (GTK_MENU_SHELL (menu), gtk_separator_menu_item_new ());
-    gtk_widget_show (menu_item);
+    gtk_widget_set_visible (menu_item, TRUE);
 
     /* Insert Row */
     menu_item = utils_menu_item_new_from_resource_label ("gtk-add-16.png", _("Insert row"));
@@ -1418,7 +1418,7 @@ static void bet_array_list_context_menu (GtkWidget *tree_view,
 
     /* Separator */
     gtk_menu_shell_append (GTK_MENU_SHELL (menu), gtk_separator_menu_item_new ());
-    gtk_widget_show (menu_item);
+    gtk_widget_set_visible (menu_item, TRUE);
 
     /* Insert an account balance */
     if (gsb_data_account_get_kind (gsb_gui_navigation_get_current_account ()) != GSB_TYPE_CASH)
@@ -1443,7 +1443,7 @@ static void bet_array_list_context_menu (GtkWidget *tree_view,
 
         /* Separator */
         gtk_menu_shell_append (GTK_MENU_SHELL (menu), gtk_separator_menu_item_new());
-        gtk_widget_show (menu_item);
+        gtk_widget_set_visible (menu_item, TRUE);
     }
     /* redo item */
 	menu_item = utils_menu_item_new_from_image_label ("gtk-refresh-16.png", _("Reset data"));
@@ -1992,7 +1992,7 @@ static GtkWidget *bet_array_create_tree_view (GtkWidget *container)
     g_object_unref (G_OBJECT (tree_model));
 
     scrolled_window = gtk_scrolled_window_new (NULL, NULL);
-    gtk_widget_show (scrolled_window);
+    gtk_widget_set_visible (scrolled_window, TRUE);
     gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (scrolled_window),
                         GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
     gtk_container_add (GTK_CONTAINER (scrolled_window), tree_view);
