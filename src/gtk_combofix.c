@@ -177,7 +177,7 @@ static gboolean gtk_combofix_completion_match_selected (GtkEntryCompletion *entr
 				if (entry_account_currency == form_account_currency)
 					gtk_widget_hide (gsb_form_widget_get_widget (TRANSACTION_FORM_CHANGE));
 				else
-					gtk_widget_show (gsb_form_widget_get_widget (TRANSACTION_FORM_CHANGE));
+					gtk_widget_set_visible (gsb_form_widget_get_widget (TRANSACTION_FORM_CHANGE), TRUE);
 			}
 		}
 		g_free (tmp_str);
@@ -1695,7 +1695,7 @@ static void gtk_combofix_create_entry (GtkComboFix *combofix)
                       combofix);
 
     gtk_widget_set_hexpand (priv->entry, TRUE);
-    gtk_widget_show (priv->entry);
+    gtk_widget_set_visible (priv->entry, TRUE);
 }
 
 /**
@@ -1733,14 +1733,14 @@ static void gtk_combofix_create_popup (GtkComboFix *combofix)
 
     frame = gtk_frame_new (NULL);
     gtk_container_add (GTK_CONTAINER (priv->popup), frame);
-    gtk_widget_show (frame);
+    gtk_widget_set_visible (frame, TRUE);
 
     scrolled_window = gtk_scrolled_window_new (FALSE, FALSE);
     gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW(scrolled_window),
 									GTK_POLICY_AUTOMATIC,
 									GTK_POLICY_AUTOMATIC);
     gtk_container_add (GTK_CONTAINER (frame), scrolled_window);
-    gtk_widget_show (scrolled_window);
+    gtk_widget_set_visible (scrolled_window, TRUE);
 
     /* Create the tree_store */
     priv->store = gtk_tree_store_new (COMBOFIX_N_COLUMNS,
@@ -1794,7 +1794,7 @@ static void gtk_combofix_create_popup (GtkComboFix *combofix)
 					  combofix);
     gtk_container_add (GTK_CONTAINER (scrolled_window), priv->tree_view);
 
-    gtk_widget_show (priv->tree_view);
+    gtk_widget_set_visible (priv->tree_view, TRUE);
 }
 
 /******************************************************************************/
@@ -1825,12 +1825,12 @@ static void gtk_combofix_init (GtkComboFix *combofix)
     /* the combofix is a vbox */
     vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
     gtk_container_add (GTK_CONTAINER (combofix), vbox);
-    gtk_widget_show (vbox);
+    gtk_widget_set_visible (vbox, TRUE);
 
     /* a hbox which contains the entry and the button */
     hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
     gtk_box_prepend (GTK_BOX (vbox), hbox);
-    gtk_widget_show (hbox);
+    gtk_widget_set_visible (hbox, TRUE);
 
     /* set the entry with completion */
 	gtk_combofix_create_entry (combofix);
@@ -2196,7 +2196,7 @@ gboolean gtk_combofix_show_popup (GtkComboFix *combofix)
 
     gtk_combofix_set_all_visible_rows (combofix);
     gtk_combofix_set_popup_position (combofix);
-    gtk_widget_show (priv->popup);
+    gtk_widget_set_visible (priv->popup, TRUE);
     gtk_combofix_select_item (combofix, gtk_combofix_get_text (combofix));
     gtk_widget_grab_focus (GTK_WIDGET (priv->entry));
     gtk_window_set_modal (GTK_WINDOW (priv->popup), TRUE);
