@@ -804,7 +804,7 @@ static void bet_hist_context_menu (GtkWidget *tree_view)
 
 	/* Separator */
 	gtk_menu_shell_append (GTK_MENU_SHELL (menu), gtk_separator_menu_item_new ());
-	gtk_widget_show (menu_item);
+	gtk_widget_set_visible (menu_item, TRUE);
 
 
 	/* Add average amount menu */
@@ -1496,7 +1496,7 @@ static gboolean bet_hist_initializes_account_settings (gint account_number)
 									   use_data_number);
 
 		gtk_label_set_text (GTK_LABEL (label), tmp_str);
-		gtk_widget_show (label);
+		gtk_widget_set_visible (label, TRUE);
 
 		g_free (tmp_str);
 	}
