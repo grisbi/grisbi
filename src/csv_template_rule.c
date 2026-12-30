@@ -948,7 +948,7 @@ static void csv_template_rule_setup_dialog (CsvTemplateRule *template_rule,
 
 	/* set the notebook action widget */
 	button = utils_buttons_button_new_from_resource ("gtk-add-16.png");
-	gtk_widget_show (button);
+	gtk_widget_set_visible (button, TRUE);
 	gtk_widget_set_sensitive (GTK_WIDGET (button), FALSE);
 	gtk_notebook_set_action_widget (GTK_NOTEBOOK (priv->notebook_csv_spec), button, GTK_PACK_START);
 	priv->button_csv_spec_add_line = button;
@@ -1017,13 +1017,13 @@ static void csv_template_rule_edit_dialog (CsvTemplateRule *template_rule,
 	button = gtk_dialog_get_widget_for_response (GTK_DIALOG (template_rule), GTK_RESPONSE_APPLY);
 	gtk_widget_hide (button);
 	button = gtk_dialog_get_widget_for_response (GTK_DIALOG (template_rule), GSB_RESPONSE_EDIT);
-	gtk_widget_show (button);
+	gtk_widget_set_visible (button, TRUE);
 	gtk_widget_set_sensitive (button, FALSE);
 	g_object_set_data (G_OBJECT (template_rule), "rule_number", GINT_TO_POINTER (rule_number));
 
 	/* set the notebook action widget */
 	button = utils_buttons_button_new_from_resource ("gtk-add-16.png");
-	gtk_widget_show (button);
+	gtk_widget_set_visible (button, TRUE);
 	gtk_notebook_set_action_widget (GTK_NOTEBOOK (priv->notebook_csv_spec), button, GTK_PACK_START);
 	priv->button_csv_spec_add_line = button;
 
@@ -1167,7 +1167,7 @@ static void csv_template_rule_edit_dialog (CsvTemplateRule *template_rule,
 					  G_CALLBACK (csv_template_rule_button_add_line_clicked),
 					  template_rule);
 
-	gtk_widget_show (GTK_WIDGET (template_rule));
+	gtk_widget_set_visible (GTK_WIDGET (template_rule), TRUE);
 }
 
 /******************************************************************************/
