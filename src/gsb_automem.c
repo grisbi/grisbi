@@ -312,7 +312,7 @@ GtkWidget *gsb_automem_checkbutton_gsettings_new (const gchar *label,
     checkbutton = gtk_check_button_new ();
 	label_widget = gtk_label_new (label);
 	gtk_widget_set_name (label_widget, "label_gsetting_option");
-	gtk_widget_show (label_widget);
+	gtk_widget_set_visible (label_widget, TRUE);
     gtk_container_add (GTK_CONTAINER (checkbutton), label_widget);
 
     if (value)
@@ -474,14 +474,14 @@ GtkWidget *gsb_automem_radiobutton_gsettings_new (const gchar *choice1,
     button1 = gtk_radio_button_new (NULL);
 	label = gtk_label_new (choice1);
 	gtk_widget_set_name (label, "label_gsetting_option");
-	gtk_widget_show (label);
+	gtk_widget_set_visible (label, TRUE);
     gtk_container_add (GTK_CONTAINER (button1), label);
     gtk_box_prepend (GTK_BOX (vbox), button1);
 
     button2 = gtk_radio_button_new (gtk_radio_button_get_group (GTK_RADIO_BUTTON (button1)));
 	label = gtk_label_new (choice2);
 	gtk_widget_set_name (label, "label_gsetting_option");
-	gtk_widget_show (label);
+	gtk_widget_set_visible (label, TRUE);
     gtk_container_add (GTK_CONTAINER (button2), label);
     gtk_box_prepend (GTK_BOX (vbox), button2);
 
@@ -665,7 +665,7 @@ GtkWidget *gsb_automem_radiobutton3_gsettings_new (const gchar *choice1,
     button1 = gtk_radio_button_new (NULL);
 	label = gtk_label_new (choice1);
 	gtk_widget_set_name (label, "label_gsetting_option");
-	gtk_widget_show (label);
+	gtk_widget_set_visible (label, TRUE);
     gtk_container_add (GTK_CONTAINER (button1), label);
     gtk_box_prepend (GTK_BOX (box), button1);
 
@@ -673,7 +673,7 @@ GtkWidget *gsb_automem_radiobutton3_gsettings_new (const gchar *choice1,
     button2 = gtk_radio_button_new (gtk_radio_button_get_group (GTK_RADIO_BUTTON (button1)));
 	label = gtk_label_new (choice2);
 	gtk_widget_set_name (label, "label_gsetting_option");
-	gtk_widget_show (label);
+	gtk_widget_set_visible (label, TRUE);
     gtk_container_add (GTK_CONTAINER (button2), label);
     gtk_box_prepend (GTK_BOX (box), button2);
 
@@ -683,7 +683,7 @@ GtkWidget *gsb_automem_radiobutton3_gsettings_new (const gchar *choice1,
         button3 = gtk_radio_button_new (gtk_radio_button_get_group (GTK_RADIO_BUTTON (button1)));
 		label = gtk_label_new (choice3);
 		gtk_widget_set_name (label, "label_gsetting_option");
-		gtk_widget_show (label);
+		gtk_widget_set_visible (label, TRUE);
 		gtk_container_add (GTK_CONTAINER (button3), label);
         gtk_box_prepend (GTK_BOX (box), button3);
     }
