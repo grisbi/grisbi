@@ -761,7 +761,7 @@ GtkWidget *payees_create_list (void)
 
 	/* création de la fenêtre qui sera renvoyée */
     onglet = gtk_box_new (GTK_ORIENTATION_VERTICAL, MARGIN_BOX);
-    gtk_widget_show (onglet);
+    gtk_widget_set_visible (onglet, TRUE);
 
     /* frame pour la barre d'outils */
     frame = gtk_frame_new (NULL);
@@ -786,7 +786,7 @@ GtkWidget *payees_create_list (void)
 									GTK_POLICY_AUTOMATIC);
     gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW(scroll_window), GTK_SHADOW_IN);
     gtk_box_prepend (GTK_BOX (onglet), scroll_window);
-    gtk_widget_show (scroll_window);
+    gtk_widget_set_visible (scroll_window, TRUE);
 
     /* Create model */
     gtk_tree_sortable_set_sort_column_id (GTK_TREE_SORTABLE(payee_tree_model),
@@ -848,7 +848,7 @@ GtkWidget *payees_create_list (void)
     gtk_tree_view_append_column (GTK_TREE_VIEW (payee_tree), GTK_TREE_VIEW_COLUMN (column));
     gtk_tree_view_column_set_alignment (column, COLUMN_RIGHT);
     gtk_container_add (GTK_CONTAINER (scroll_window), payee_tree);
-    gtk_widget_show (payee_tree);
+    gtk_widget_set_visible (payee_tree, TRUE);
 
 	/* set search data fixes bug 2264 */
 	gtk_tree_view_set_search_column (GTK_TREE_VIEW (payee_tree), 0);
