@@ -1655,7 +1655,7 @@ GtkWidget *bet_finance_ui_create_loan_simulator (void)
     /* create a notebook for simulator and array of Amortization */
     finance_notebook = gtk_notebook_new ();
     gtk_notebook_set_show_tabs (GTK_NOTEBOOK (finance_notebook), FALSE);
-    gtk_widget_show (finance_notebook);
+    gtk_widget_set_visible (finance_notebook, TRUE);
 
     /* create the simulator page */
     page = bet_finance_ui_create_simulator_page ();
