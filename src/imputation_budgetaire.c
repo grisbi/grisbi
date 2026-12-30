@@ -152,7 +152,7 @@ GtkWidget *budgetary_lines_create_list ( void )
     gtk_scrolled_window_set_shadow_type ( GTK_SCROLLED_WINDOW(scroll_window),
 					  GTK_SHADOW_IN );
     gtk_box_prepend ( GTK_BOX ( vbox ), scroll_window);
-    gtk_widget_show ( scroll_window );
+    gtk_widget_set_visible ( scroll_window, TRUE );
 
     /* Create model */
     gtk_tree_sortable_set_sort_column_id ( GTK_TREE_SORTABLE(budgetary_line_tree_model),
@@ -212,7 +212,7 @@ GtkWidget *budgetary_lines_create_list ( void )
 				  GTK_TREE_VIEW_COLUMN ( column ) );
 
     gtk_container_add ( GTK_CONTAINER ( scroll_window ), budgetary_line_tree );
-    gtk_widget_show ( budgetary_line_tree );
+    gtk_widget_set_visible ( budgetary_line_tree, TRUE );
 
     /* Connect to signals */
     g_signal_connect ( G_OBJECT ( budgetary_line_tree ),
@@ -264,7 +264,7 @@ GtkWidget *budgetary_lines_create_list ( void )
 	/* création de la structure de sauvegarde de la position */
     budgetary_hold_position = g_malloc0 ( sizeof ( struct MetatreeHoldPosition ) );
 
-    gtk_widget_show_all ( vbox );
+    gtk_widget_set_visible_all ( vbox, TRUE );
 
     return ( vbox );
 }
