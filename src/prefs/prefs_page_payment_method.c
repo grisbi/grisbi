@@ -115,7 +115,7 @@ static gboolean prefs_page_payment_method_switch_payment (PrefsPagePaymentMethod
 	PrefsPagePaymentMethodPrivate *priv;
 
 	priv = prefs_page_payment_method_get_instance_private (page);
-	gtk_widget_show (priv->dialog_payment_switch);
+	gtk_widget_set_visible (priv->dialog_payment_switch, TRUE);
 
     /* create first the combo_box with the possible target to the method of payment,
      * if no target, say it in the label and let that function choose if it has to be shown or not */
@@ -133,15 +133,15 @@ static gboolean prefs_page_payment_method_switch_payment (PrefsPagePaymentMethod
 
     if (gtk_widget_get_visible (priv->combo_dialog_payment))
 	{
-		gtk_widget_show (priv->box_dialog_with_combo);
-		gtk_widget_show (priv->label_dialog_with_combo);
+		gtk_widget_set_visible (priv->box_dialog_with_combo, TRUE);
+		gtk_widget_set_visible (priv->label_dialog_with_combo, TRUE);
 		gtk_widget_hide (priv->label_dialog_without_combo);
 	}
 	else
 	{
 		gtk_widget_hide (priv->box_dialog_with_combo);
 		gtk_widget_hide (priv->label_dialog_with_combo);
-		gtk_widget_show (priv->label_dialog_without_combo);
+		gtk_widget_set_visible (priv->label_dialog_without_combo, TRUE);
 	}
 
     resultat = gtk_dialog_run (GTK_DIALOG (priv->dialog_payment_switch));
