@@ -246,7 +246,7 @@ GtkWidget *new_paddingbox_with_title (GtkWidget *parent,
     gtk_label_set_markup (GTK_LABEL (label), tmp_str);
     g_free(tmp_str);
     gtk_box_prepend (GTK_BOX (vbox), label);
-    gtk_widget_show (label);
+    gtk_widget_set_visible (label, TRUE);
 
     /* Creating horizontal box */
     hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
@@ -291,7 +291,7 @@ GtkWidget *new_vbox_with_title_and_icon (const gchar *title,
 	gchar* tmpstr2;
 
     vbox_pref = gtk_box_new (GTK_ORIENTATION_VERTICAL, MARGIN_BOX);
-    gtk_widget_show (vbox_pref);
+    gtk_widget_set_visible (vbox_pref, TRUE);
 
     eb = gtk_event_box_new ();
     gtk_widget_set_name (eb, "grey_box");
@@ -300,7 +300,7 @@ GtkWidget *new_vbox_with_title_and_icon (const gchar *title,
 
     /* Title hbox */
     hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, MARGIN_BOX);
-    gtk_widget_show (hbox);
+    gtk_widget_set_visible (hbox, TRUE);
     gtk_container_add (GTK_CONTAINER (eb), hbox);
     gtk_container_set_border_width (GTK_CONTAINER (hbox), 3);
 
@@ -312,7 +312,7 @@ GtkWidget *new_vbox_with_title_and_icon (const gchar *title,
 	image = gtk_image_new_from_file (tmpstr);
 	g_free(tmpstr);
 	gtk_box_prepend (GTK_BOX (hbox), image);
-	gtk_widget_show (image);
+	gtk_widget_set_visible (image, TRUE);
     }
 
     /* Nice huge title */
@@ -326,7 +326,7 @@ GtkWidget *new_vbox_with_title_and_icon (const gchar *title,
     g_free(tmpstr1);
     g_free(tmpstr2);
     gtk_box_prepend (GTK_BOX (hbox), label);
-    gtk_widget_show (label);
+    gtk_widget_set_visible (label, TRUE);
 
     return vbox_pref;
 }
@@ -593,11 +593,11 @@ GtkWidget *utils_get_image_with_state (GtkMessageType msg,
     g_object_set_data (G_OBJECT (hbox), "icon_1", icon_1);
 
     if (initial)
-        gtk_widget_show (icon_1);
+        gtk_widget_set_visible (icon_1, TRUE);
     else
-        gtk_widget_show (icon_0);
+        gtk_widget_set_visible (icon_0, TRUE);
 
-    gtk_widget_show (hbox);
+    gtk_widget_set_visible (hbox, TRUE);
 
     /* return */
     return hbox;
@@ -633,11 +633,11 @@ gboolean utils_set_image_with_state (GtkWidget *widget,
     if (state)
     {
         gtk_widget_hide (icon_0);
-        gtk_widget_show (icon_1);
+        gtk_widget_set_visible (icon_1, TRUE);
     }
     else
     {
-        gtk_widget_show (icon_0);
+        gtk_widget_set_visible (icon_0, TRUE);
         gtk_widget_hide (icon_1);
     }
 
