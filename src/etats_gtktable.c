@@ -189,7 +189,7 @@ static void gtktable_attach_label (gchar *text,
 		gtk_grid_attach (GTK_GRID (table_etat), event_box, x, y, x_dim, y_dim);
 		g_object_set_data (G_OBJECT (event_box), "x_dim", GINT_TO_POINTER (x_dim));
 
-		gtk_widget_show (event_box);
+		gtk_widget_set_visible (event_box, TRUE);
 		gtk_container_add (GTK_CONTAINER (event_box), label);
 	}
 	else
@@ -222,7 +222,7 @@ static void gtktable_attach_label (gchar *text,
 			pango_font_description_set_size (font_desc,
 											 pango_font_description_get_size (font_desc) - 2);
 	}
-	gtk_widget_show (label);
+	gtk_widget_set_visible (label, TRUE);
 }
 
 /**
@@ -252,7 +252,7 @@ static void gtktable_attach_vsep (int x, int x2, int y, int y2)
 	utils_widget_set_padding (separateur, 2,0);
 	g_object_set_data (G_OBJECT (separateur), "type_separator", GINT_TO_POINTER (GTK_ORIENTATION_VERTICAL));
 
-	gtk_widget_show (separateur);
+	gtk_widget_set_visible (separateur, TRUE);
 }
 
 /**
@@ -277,7 +277,7 @@ static void gtktable_attach_hsep (int x, int x2, int y, int y2)
 	gtk_grid_attach (GTK_GRID (table_etat), separateur, x, y, x_dim, y_dim);
 	g_object_set_data (G_OBJECT (separateur), "type_separator", GINT_TO_POINTER (GTK_ORIENTATION_HORIZONTAL));
 
-	gtk_widget_show (separateur);
+	gtk_widget_set_visible (separateur, TRUE);
 }
 
 /**
@@ -330,7 +330,7 @@ static gint gtktable_finish (void)
 	gtk_widget_show_all (table_etat);
 
 	if (gtk_bin_get_child (GTK_BIN (scrolled_window_etat)))
-		gtk_widget_show (gtk_bin_get_child (GTK_BIN (scrolled_window_etat)));
+		gtk_widget_set_visible (gtk_bin_get_child (GTK_BIN (scrolled_window_etat)), TRUE);
 
 	return 1;
 }
