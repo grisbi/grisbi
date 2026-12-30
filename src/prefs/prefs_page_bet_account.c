@@ -134,7 +134,7 @@ static void prefs_page_bet_account_set_label_bet_hist_main_account_use_data (gin
 								   number);
 
 	gtk_label_set_text (GTK_LABEL (priv->label_hist_main_account_use_data), tmp_str);
-	gtk_widget_show (priv->vbox_hist_main_account_use_data);
+	gtk_widget_set_visible (priv->vbox_hist_main_account_use_data, TRUE);
 
 	g_free (tmp_str);
 }
@@ -526,21 +526,21 @@ static void prefs_page_bet_account_show_hide_parameters (gint account_number,
         {
 			case BET_ONGLETS_PREV:
 				gtk_widget_hide (priv->hbox_bet_credit_card);
-				gtk_widget_show (priv->hbox_forecast_data);
-				gtk_widget_show (priv->hbox_hist_data);
+				gtk_widget_set_visible (priv->hbox_forecast_data, TRUE);
+				gtk_widget_set_visible (priv->hbox_hist_data, TRUE);
 				gtk_widget_hide (priv->vbox_liabilities_account);
 				break;
 			case BET_ONGLETS_HIST:
 				gtk_widget_hide (priv->hbox_bet_credit_card);
 				gtk_widget_hide (priv->hbox_forecast_data);
-				gtk_widget_show (priv->hbox_hist_data);
+				gtk_widget_set_visible (priv->hbox_hist_data, TRUE);
 				gtk_widget_hide (priv->vbox_liabilities_account);
 				break;
 			case BET_ONGLETS_CAP:
-				gtk_widget_show (priv->hbox_bet_credit_card);
+				gtk_widget_set_visible (priv->hbox_bet_credit_card, TRUE);
 				gtk_widget_hide (priv->hbox_forecast_data);
 				gtk_widget_hide (priv->hbox_hist_data);
-				gtk_widget_show (priv->vbox_liabilities_account);
+				gtk_widget_set_visible (priv->vbox_liabilities_account, TRUE);
 				break;
 			case BET_ONGLETS_SANS:
 			case BET_ONGLETS_ASSET:
@@ -653,7 +653,7 @@ static void prefs_page_bet_account_use_data_in_account_toggle (GtkToggleButton *
 			{
 				number++;
 				gsb_data_account_set_bet_hist_use_data_in_account (std->card_account_number, 1);
-				gtk_widget_show (priv->vbox_hist_main_account_use_data);
+				gtk_widget_set_visible (priv->vbox_hist_main_account_use_data, TRUE);
 			}
 		}
 		gsb_data_account_set_bet_hist_use_data_in_account (account_number, number);
@@ -755,7 +755,7 @@ static gboolean prefs_page_bet_account_changed (GtkWidget *combo,
             gtk_notebook_set_current_page (GTK_NOTEBOOK (priv->notebook_bet_account), 0);
             prefs_page_bet_account_initialise_duration_widget (account_number, account_page);
             prefs_page_bet_account_initialise_select_hist_data (account_number, account_page);
-			gtk_widget_show (priv->vbox_hist_main_account_use_data);
+			gtk_widget_set_visible (priv->vbox_hist_main_account_use_data, TRUE);
 
 			/* init checkbutton_hist_main_account_use_data */
 			gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (priv->checkbutton_hist_main_account_use_data),
@@ -775,7 +775,7 @@ static gboolean prefs_page_bet_account_changed (GtkWidget *combo,
 			}
 			break;
 		case GSB_TYPE_LIABILITIES:
-			gtk_widget_show (priv->hbox_bet_credit_card);
+			gtk_widget_set_visible (priv->hbox_bet_credit_card, TRUE);
 			active = gsb_data_account_get_bet_credit_card (account_number);
 			gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (priv->checkbutton_bet_credit_card), active);
 			if (active)
@@ -784,7 +784,7 @@ static gboolean prefs_page_bet_account_changed (GtkWidget *combo,
 				number = gsb_data_account_get_bet_hist_use_data_in_account (account_number);
 				if (number)
 				{
-					gtk_widget_show (priv->vbox_hist_card_account_use_data);
+					gtk_widget_set_visible (priv->vbox_hist_card_account_use_data, TRUE);
 				}
 
 				gtk_notebook_set_current_page (GTK_NOTEBOOK (priv->notebook_bet_account), 0);
@@ -846,8 +846,8 @@ static void prefs_page_bet_account_use_budget_toggle (GtkToggleButton *button,
         gsb_data_account_set_bet_use_budget (account_number, 1);
         gsb_data_account_set_bet_show_onglets (account_number);
         prefs_page_bet_account_changed (priv->combo_bet_account, page);
-		gtk_widget_show (priv->hbox_bet_credit_card);
-		gtk_widget_show (priv->notebook_bet_account);
+		gtk_widget_set_visible (priv->hbox_bet_credit_card, TRUE);
+		gtk_widget_set_visible (priv->notebook_bet_account, TRUE);
         gsb_data_account_set_bet_maj (account_number, BET_MAJ_ALL);
     }
     else
@@ -959,8 +959,8 @@ static void prefs_page_bet_account_setup_account_page (PrefsPageBetAccount *page
 	if (bet_use_budget == 1)
 	{
 		gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (priv->checkbutton_use_bet_module), TRUE);
-		gtk_widget_show (priv->hbox_bet_credit_card);
-		gtk_widget_show (priv->notebook_bet_account);
+		gtk_widget_set_visible (priv->hbox_bet_credit_card, TRUE);
+		gtk_widget_set_visible (priv->notebook_bet_account, TRUE);
 	}
 	else
 	{
