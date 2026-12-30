@@ -185,7 +185,7 @@ devel_debug (NULL);
 
 	priv = widget_transfer_get_instance_private (dialog);
 
-	gtk_widget_show (priv->hbox_date_bascule);
+	gtk_widget_set_visible (priv->hbox_date_bascule, TRUE);
 	tmp_date = gsb_date_get_first_banking_day_after_date (date);
 	gtk_label_set_text (GTK_LABEL (priv->label_date_bascule), gsb_format_gdate (tmp_date));
 }
@@ -206,7 +206,7 @@ static void widget_transfer_set_effective_date_debit (WidgetTransfer *dialog,
 devel_debug (NULL);
 	priv = widget_transfer_get_instance_private (dialog);
 
-	gtk_widget_show (priv->hbox_date_debit);
+	gtk_widget_set_visible (priv->hbox_date_debit, TRUE);
 	tmp_date = gsb_date_get_first_banking_day_before_date (date);
 	gtk_label_set_text (GTK_LABEL (priv->label_date_debit), gsb_format_gdate (tmp_date));
 }
@@ -1202,7 +1202,7 @@ static gboolean widget_transfer_selection_changed (GtkTreeSelection *selection,
 				g_object_set_data (G_OBJECT (priv->combo_card_payment), "handler_id", GUINT_TO_POINTER (handler_id));
 			}
 
-			gtk_widget_show (priv->combo_card_payment);
+			gtk_widget_set_visible (priv->combo_card_payment, TRUE);
 		}
 
 		return TRUE;
@@ -1307,7 +1307,7 @@ static void widget_transfer_setup_page (WidgetTransfer *dialog,
 	widget_transfer_setup_card_part (dialog, account_number);
 	widget_transfer_setup_main_part (dialog, account_number);
 
-	gtk_widget_show (GTK_WIDGET (dialog));
+	gtk_widget_set_visible (GTK_WIDGET (dialog), TRUE);
 }
 
 /******************************************************************************/
