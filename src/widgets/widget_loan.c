@@ -166,9 +166,9 @@ static void widget_loan_adapt_display_from_type_taux (gint type_taux,
 	{
 		gtk_label_set_text (GTK_LABEL (priv->label_fees_per_month_devise), "%");
 		gtk_widget_hide (priv->entry_fees_per_month);
-		gtk_widget_show (priv->entry_fixed_due_amount);
-		gtk_widget_show (priv->label_fixed_amount);
-		gtk_widget_show (priv->spinbutton_percentage_fees);
+		gtk_widget_set_visible (priv->entry_fixed_due_amount, TRUE);
+		gtk_widget_set_visible (priv->label_fixed_amount, TRUE);
+		gtk_widget_set_visible (priv->spinbutton_percentage_fees, TRUE);
 		gtk_widget_set_sensitive (priv->entry_amount_first_fees, TRUE);
 		gtk_entry_set_text (GTK_ENTRY (priv->entry_amount_first_fees), "");
 		gtk_entry_set_icon_from_pixbuf (GTK_ENTRY (priv->entry_amount_first_fees),
@@ -183,7 +183,7 @@ static void widget_loan_adapt_display_from_type_taux (gint type_taux,
 		gtk_widget_hide (priv->entry_fixed_due_amount);
 		gtk_widget_hide (priv->label_fixed_amount);
 		gtk_widget_hide (priv->spinbutton_percentage_fees);
-		gtk_widget_show (priv->entry_fees_per_month);
+		gtk_widget_set_visible (priv->entry_fees_per_month, TRUE);
 		gtk_widget_set_sensitive (priv->entry_amount_first_fees, FALSE);
 		gtk_entry_set_text (GTK_ENTRY (priv->entry_amount_first_fees), "");
 		if (s_loan->first_is_different)
@@ -944,7 +944,7 @@ static void widget_loan_button_amortization_table_clicked (GtkButton *button,
 										 GTK_DIALOG_MODAL,
 										 NULL, NULL,
 										 NULL);
-	gtk_widget_show (popup);
+	gtk_widget_set_visible (popup, TRUE);
 
 	button_close = gtk_button_new_with_label (_("Close"));
 	gtk_dialog_add_action_widget (GTK_DIALOG (popup), button_close, GTK_RESPONSE_NO);
@@ -1086,7 +1086,7 @@ static DialogScheduled *widget_loan_dialog_scheduled_init (GtkWidget *page,
     gtk_box_prepend (GTK_BOX (hbox), label);
 
 	s_sch_dialog->AFreqencyCombo = gsb_combo_box_new_with_index (text_frequency, NULL, NULL);
-	gtk_widget_show (s_sch_dialog->AFreqencyCombo);
+	gtk_widget_set_visible (s_sch_dialog->AFreqencyCombo, TRUE);
 	gtk_box_prepend (GTK_BOX (hbox), s_sch_dialog->AFreqencyCombo);
 
 	gsb_combo_box_set_index (s_sch_dialog->AFreqencyCombo, s_loan->associated_frequency);
@@ -1857,7 +1857,7 @@ static void widget_loan_setup_widget (WidgetLoan *w_loan,
 		gtk_grid_attach (GTK_GRID (priv->grid_loan_data), separator, 0, 10, 6, 1);
 		gtk_grid_attach (GTK_GRID (priv->grid_loan_data), priv->checkbutton_invers_cols_cap_ech, 0, 11, 6, 1);
 		gtk_grid_attach (GTK_GRID (priv->grid_loan_data), priv->button_amortization_table, 0, 12, 6, 1);
-		gtk_widget_show (separator);
+		gtk_widget_set_visible (separator, TRUE);
 	}
 	else
 	{
@@ -1866,7 +1866,7 @@ static void widget_loan_setup_widget (WidgetLoan *w_loan,
 		gtk_grid_attach (GTK_GRID (priv->grid_loan_data), separator, 0, 9, 6, 1);
 		gtk_grid_attach (GTK_GRID (priv->grid_loan_data), priv->checkbutton_invers_cols_cap_ech, 0, 10, 6, 1);
 		gtk_grid_attach (GTK_GRID (priv->grid_loan_data), priv->button_amortization_table, 0, 11, 6, 1);
-		gtk_widget_show (separator);
+		gtk_widget_set_visible (separator, TRUE);
 	}
 
 	/* Date of first Repayment */
