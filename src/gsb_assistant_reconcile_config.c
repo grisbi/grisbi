@@ -634,7 +634,7 @@ static GtkWidget *gsb_assistant_reconcile_config_page_manually_associate ( GtkWi
 				     GTK_POLICY_AUTOMATIC,
 				     GTK_POLICY_AUTOMATIC );
     gtk_box_prepend ( GTK_BOX (page), scrolled_window );
-    gtk_widget_show (scrolled_window);
+    gtk_widget_set_visible (scrolled_window, TRUE);
 
     /* set up the tree view */
     store = gtk_list_store_new ( TRANSACTION_NB_COL,
@@ -650,7 +650,7 @@ static GtkWidget *gsb_assistant_reconcile_config_page_manually_associate ( GtkWi
 	selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (treeview_transactions_to_link));
     gtk_tree_selection_set_mode (selection, GTK_SELECTION_MULTIPLE);
     gtk_container_add ( GTK_CONTAINER (scrolled_window), treeview_transactions_to_link );
-    gtk_widget_show (treeview_transactions_to_link);
+    gtk_widget_set_visible (treeview_transactions_to_link, TRUE);
 
     /* set the columns */
     for (i=TRANSACTION_DATE ; i<TRANSACTION_NUMBER ; i++)
