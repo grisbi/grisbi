@@ -159,7 +159,7 @@ GtkWidget *categories_create_list (void)
     gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW(scroll_window),
 					  GTK_SHADOW_IN);
     gtk_box_prepend (GTK_BOX (vbox), scroll_window);
-    gtk_widget_show (scroll_window);
+    gtk_widget_set_visible (scroll_window, TRUE);
 
     /* Create container + TreeView */
     gtk_tree_view_enable_model_drag_source(GTK_TREE_VIEW(arbre_categ),
@@ -209,7 +209,7 @@ GtkWidget *categories_create_list (void)
 				  GTK_TREE_VIEW_COLUMN (column));
 
     gtk_container_add (GTK_CONTAINER (scroll_window), arbre_categ);
-    gtk_widget_show (arbre_categ);
+    gtk_widget_set_visible (arbre_categ, TRUE);
 
     /* Connect to signals */
     g_signal_connect (G_OBJECT (arbre_categ),
