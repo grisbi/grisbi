@@ -106,7 +106,7 @@
                       <object class="GtkLabel" id="label_search">
                         <property name="visible">True</property>
                         <property name="can-focus">False</property>
-                        <property name="label" translatable="yes">   </property>
+                        <property name="label">   </property>
                         <property name="width-chars">2</property>
                         <property name="max-width-chars">2</property>
                       </object>
