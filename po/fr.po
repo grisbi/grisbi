@@ -2644,7 +2644,7 @@ msgstr "Rechercher des opérations par montant"
 
 #: src/widgets/widget_search_tiers_categ_ib.ui:109
 msgid "   "
-msgstr " : "
+msgstr "   "
 
 #: src/widgets/widget_search_tiers_categ_ib.ui:121
 #: src/widgets/widget_search_transaction.ui:301

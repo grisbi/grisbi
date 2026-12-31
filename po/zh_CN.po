@@ -2887,9 +2887,8 @@ msgid "Search transactions by amount"
 msgstr "根据总数选择交易"
 
 #: src/widgets/widget_search_tiers_categ_ib.ui:109
-#, fuzzy
 msgid "   "
-msgstr "文件 : "
+msgstr "   "
 
 #: src/widgets/widget_search_tiers_categ_ib.ui:121
 #: src/widgets/widget_search_transaction.ui:301

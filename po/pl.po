@@ -2894,9 +2894,8 @@ msgid "Search transactions by amount"
 msgstr "Wybierz tansakcję po wartości"
 
 #: src/widgets/widget_search_tiers_categ_ib.ui:109
-#, fuzzy
 msgid "   "
-msgstr "Plik : "
+msgstr "   "
 
 #: src/widgets/widget_search_tiers_categ_ib.ui:121
 #: src/widgets/widget_search_transaction.ui:301

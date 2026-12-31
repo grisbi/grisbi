@@ -2895,9 +2895,8 @@ msgid "Search transactions by amount"
 msgstr "Seleziona la transazione per importo"
 
 #: src/widgets/widget_search_tiers_categ_ib.ui:109
-#, fuzzy
 msgid "   "
-msgstr "File : "
+msgstr "   "
 
 #: src/widgets/widget_search_tiers_categ_ib.ui:121
 #: src/widgets/widget_search_transaction.ui:301

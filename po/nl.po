@@ -2925,9 +2925,8 @@ msgid "Search transactions by amount"
 msgstr "Gebruik de transacties aan de hand van een bedrag"
 
 #: src/widgets/widget_search_tiers_categ_ib.ui:109
-#, fuzzy
 msgid "   "
-msgstr "Bestand : "
+msgstr "   "
 
 #: src/widgets/widget_search_tiers_categ_ib.ui:121
 #: src/widgets/widget_search_transaction.ui:301
